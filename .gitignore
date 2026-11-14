@@ -1,0 +1,15 @@
+# Pastas de compilação e distribuição do NetBeans
+build/
+dist/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# Arquivos locais e privados do NetBeans
+nbproject/private/
+
+# Arquivos compilados do Java
+*.class
+*.jar
+*.war
+*.ear
