@@ -35,13 +35,13 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
         jPopupMenu1 = new javax.swing.JPopupMenu();
         jPopupMenu2 = new javax.swing.JPopupMenu();
         jPanel2 = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
         jLabel15 = new javax.swing.JLabel();
+        btProjetos = new javax.swing.JButton();
         btParticipantes = new javax.swing.JButton();
+        btFinanciamentos = new javax.swing.JButton();
+        btProduções = new javax.swing.JButton();
+        btRelatorio = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
@@ -77,22 +77,6 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
 
         jPanel2.setBackground(new java.awt.Color(55, 18, 140));
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(214, 214, 214));
-        jLabel3.setText("Projetos");
-
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(214, 214, 214));
-        jLabel5.setText("Financiamentos");
-
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(214, 214, 214));
-        jLabel6.setText("Produções");
-
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(214, 214, 214));
-        jLabel7.setText("Relatorio");
-
         jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 30)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(214, 214, 214));
         jLabel8.setText("SIGpesq");
@@ -100,13 +84,68 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
         jLabel15.setForeground(new java.awt.Color(0, 217, 70));
         jLabel15.setText("Painel de Gestão");
 
-        btParticipantes.setBackground(new java.awt.Color(60, 28, 120));
+        btProjetos.setBackground(new java.awt.Color(55, 18, 140));
+        btProjetos.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btProjetos.setForeground(new java.awt.Color(214, 214, 214));
+        btProjetos.setText("Projetos");
+        btProjetos.setBorderPainted(false);
+        btProjetos.setFocusPainted(false);
+        btProjetos.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btProjetosMouseEntered(evt);
+            }
+        });
+        btProjetos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btProjetosActionPerformed(evt);
+            }
+        });
+
+        btParticipantes.setBackground(new java.awt.Color(55, 18, 140));
         btParticipantes.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btParticipantes.setForeground(new java.awt.Color(214, 214, 214));
         btParticipantes.setText("Participantes");
+        btParticipantes.setBorderPainted(false);
+        btParticipantes.setFocusPainted(false);
         btParticipantes.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btParticipantesActionPerformed(evt);
+            }
+        });
+
+        btFinanciamentos.setBackground(new java.awt.Color(55, 18, 140));
+        btFinanciamentos.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btFinanciamentos.setForeground(new java.awt.Color(214, 214, 214));
+        btFinanciamentos.setText("Financiamentos");
+        btFinanciamentos.setBorderPainted(false);
+        btFinanciamentos.setFocusPainted(false);
+        btFinanciamentos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btFinanciamentosActionPerformed(evt);
+            }
+        });
+
+        btProduções.setBackground(new java.awt.Color(55, 18, 140));
+        btProduções.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btProduções.setForeground(new java.awt.Color(214, 214, 214));
+        btProduções.setText("Produções");
+        btProduções.setBorderPainted(false);
+        btProduções.setFocusPainted(false);
+        btProduções.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btProduçõesActionPerformed(evt);
+            }
+        });
+
+        btRelatorio.setBackground(new java.awt.Color(55, 18, 140));
+        btRelatorio.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btRelatorio.setForeground(new java.awt.Color(214, 214, 214));
+        btRelatorio.setText("Relatorio");
+        btRelatorio.setBorderPainted(false);
+        btRelatorio.setFocusPainted(false);
+        btRelatorio.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btRelatorioActionPerformed(evt);
             }
         });
 
@@ -118,16 +157,15 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(jLabel15)
                 .addGap(44, 44, 44))
+            .addComponent(btProjetos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(27, 27, 27)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel6)
-                    .addComponent(jLabel8)
-                    .addComponent(jLabel3)
-                    .addComponent(jLabel5)
-                    .addComponent(jLabel7))
-                .addContainerGap(89, Short.MAX_VALUE))
-            .addComponent(btParticipantes, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel8)
+                .addContainerGap(121, Short.MAX_VALUE))
+            .addComponent(btParticipantes, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(btFinanciamentos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(btProduções, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(btRelatorio, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -136,17 +174,17 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
                 .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel15)
-                .addGap(42, 42, 42)
-                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(60, 60, 60)
+                .addComponent(btProjetos)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btParticipantes, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btParticipantes)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btFinanciamentos, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btProduções, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(277, Short.MAX_VALUE))
+                .addComponent(btRelatorio, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(308, Short.MAX_VALUE))
         );
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
@@ -297,7 +335,7 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 307, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(0, 20, Short.MAX_VALUE))))))
+                                .addGap(0, 0, Short.MAX_VALUE))))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -379,9 +417,64 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
         cbCoordenador.setSelectedIndex(0);        // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
 
+    private void btProjetosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btProjetosActionPerformed
+        // 1. Cria uma instância da nova tela que você quer abrir
+        Tela_Cadastro_Projetos telaProjetos = new Tela_Cadastro_Projetos();
+
+        // 2. Faz a nova tela aparecer na frente do usuário
+        telaProjetos.setVisible(true);
+
+        // 3. (Opcional) Fecha a tela atual para não acumular várias janelas abertas
+        this.dispose();
+    }//GEN-LAST:event_btProjetosActionPerformed
+
     private void btParticipantesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btParticipantesActionPerformed
-        Tela_Cadastro_Participante proximatela
+        // 1. Cria uma instância da nova tela que você quer abrir
+        Tela_Cadastro_Participante telaParticipante = new Tela_Cadastro_Participante();
+
+        // 2. Faz a nova tela aparecer na frente do usuário
+        telaParticipante.setVisible(true);
+
+        // 3. (Opcional) Fecha a tela atual para não acumular várias janelas abertas
+        this.dispose();
     }//GEN-LAST:event_btParticipantesActionPerformed
+
+    private void btFinanciamentosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btFinanciamentosActionPerformed
+        // 1. Cria uma instância da nova tela que você quer abrir
+        Tela_Financiamento telaFinanciamento = new Tela_Financiamento();
+
+        // 2. Faz a nova tela aparecer na frente do usuário
+        telaFinanciamento.setVisible(true);
+
+        // 3. (Opcional) Fecha a tela atual para não acumular várias janelas abertas
+        this.dispose();
+    }//GEN-LAST:event_btFinanciamentosActionPerformed
+
+    private void btProduçõesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btProduçõesActionPerformed
+        // 1. Cria uma instância da nova tela que você quer abrir
+        Tela_Produções telaProduções = new Tela_Produções();
+
+        // 2. Faz a nova tela aparecer na frente do usuário
+        telaProduções.setVisible(true);
+
+        // 3. (Opcional) Fecha a tela atual para não acumular várias janelas abertas
+        this.dispose();
+    }//GEN-LAST:event_btProduçõesActionPerformed
+
+    private void btRelatorioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btRelatorioActionPerformed
+        // 1. Cria uma instância da nova tela que você quer abrir
+        Tela_Relatorio telaRelatorio = new Tela_Relatorio();
+
+        // 2. Faz a nova tela aparecer na frente do usuário
+        telaRelatorio.setVisible(true);
+
+        // 3. (Opcional) Fecha a tela atual para não acumular várias janelas abertas
+        this.dispose();
+    }//GEN-LAST:event_btRelatorioActionPerformed
+
+    private void btProjetosMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btProjetosMouseEntered
+        btProjetos.setBackground(new java.awt.Color(60,28,120));
+    }//GEN-LAST:event_btProjetosMouseEntered
 
     /**
      * @param args the command line arguments
@@ -419,7 +512,11 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btFinanciamentos;
     private javax.swing.JButton btParticipantes;
+    private javax.swing.JButton btProduções;
+    private javax.swing.JButton btProjetos;
+    private javax.swing.JButton btRelatorio;
     private javax.swing.JComboBox<String> cbCoordenador;
     private javax.swing.JComboBox<String> cbSituação;
     private javax.swing.JButton jButton1;
@@ -432,10 +529,6 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
