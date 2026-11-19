@@ -198,7 +198,7 @@ public class Tela_Produções extends javax.swing.JFrame {
         // 2. Faz a nova tela aparecer na frente do usuário
         telaProjetos.setVisible(true);
 
-        // 3. (Opcional) Fecha a tela atual para não acumular várias janelas abertas
+        // 3.Fecha a tela atual para não acumular várias janelas abertas
         this.dispose();
     }//GEN-LAST:event_btProjetosActionPerformed
 
@@ -209,7 +209,7 @@ public class Tela_Produções extends javax.swing.JFrame {
         // 2. Faz a nova tela aparecer na frente do usuário
         telaParticipante.setVisible(true);
 
-        // 3. (Opcional) Fecha a tela atual para não acumular várias janelas abertas
+        // 3.Fecha a tela atual para não acumular várias janelas abertas
         this.dispose();
     }//GEN-LAST:event_btParticipantesActionPerformed
 
@@ -220,7 +220,7 @@ public class Tela_Produções extends javax.swing.JFrame {
         // 2. Faz a nova tela aparecer na frente do usuário
         telaFinanciamento.setVisible(true);
 
-        // 3. (Opcional) Fecha a tela atual para não acumular várias janelas abertas
+        // 3.Fecha a tela atual para não acumular várias janelas abertas
         this.dispose();
     }//GEN-LAST:event_btFinanciamentosActionPerformed
 
@@ -231,7 +231,7 @@ public class Tela_Produções extends javax.swing.JFrame {
         // 2. Faz a nova tela aparecer na frente do usuário
         telaProduções.setVisible(true);
 
-        // 3. (Opcional) Fecha a tela atual para não acumular várias janelas abertas
+        // 3.Fecha a tela atual para não acumular várias janelas abertas
         this.dispose();
     }//GEN-LAST:event_btProduçõesActionPerformed
 
@@ -242,7 +242,7 @@ public class Tela_Produções extends javax.swing.JFrame {
         // 2. Faz a nova tela aparecer na frente do usuário
         telaRelatorio.setVisible(true);
 
-        // 3. (Opcional) Fecha a tela atual para não acumular várias janelas abertas
+        // 3.Fecha a tela atual para não acumular várias janelas abertas
         this.dispose();
     }//GEN-LAST:event_btRelatorioActionPerformed
 

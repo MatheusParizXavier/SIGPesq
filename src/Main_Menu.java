@@ -178,8 +178,6 @@ public class Main_Menu extends javax.swing.JFrame {
     // 1. Pega o texto digitado nos campos (o .trim() remove espaços em branco extras)
     String usuario = txtUsuario.getText().trim();
     String senha = new String(KySenha.getPassword()).trim(); 
-    // OBS: Se o campo de senha for um JTextField comum em vez de JPasswordField, use:
-    // String senha = txtSenha.getText().trim();
 
     // 2. Verifica se algum dos campos obrigatórios está vazio
     if (usuario.isEmpty() || senha.isEmpty()) {
@@ -195,7 +193,7 @@ public class Main_Menu extends javax.swing.JFrame {
     // 3. Se ambos estiverem preenchidos, abre a tela de projetos e fecha o login
     Tela_Cadastro_Projetos telaProjetos = new Tela_Cadastro_Projetos();
     telaProjetos.setVisible(true);
-    this.dispose();        // TODO add your handling code here:
+    this.dispose();
     }//GEN-LAST:event_btEntrarActionPerformed
 
     /**

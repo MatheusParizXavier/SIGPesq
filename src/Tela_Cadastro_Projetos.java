@@ -403,7 +403,7 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
         String titulo = txtProjeto.getText();
         String coordenador = cbCoordenador.getSelectedItem().toString();
         
-        // Feedback visual de sucesso
+        //sucesso
         JOptionPane.showMessageDialog(this, 
             "Projeto '" + titulo + "' sob coordenação de " + coordenador + " salvo com sucesso no banco de dados!", 
             "Sucesso", 
@@ -424,7 +424,7 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
         // 2. Faz a nova tela aparecer na frente do usuário
         telaProjetos.setVisible(true);
 
-        // 3. (Opcional) Fecha a tela atual para não acumular várias janelas abertas
+        // 3.Fecha a tela atual para não acumular várias janelas abertas
         this.dispose();
     }//GEN-LAST:event_btProjetosActionPerformed
 
@@ -435,7 +435,7 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
         // 2. Faz a nova tela aparecer na frente do usuário
         telaParticipante.setVisible(true);
 
-        // 3. (Opcional) Fecha a tela atual para não acumular várias janelas abertas
+        // 3.Fecha a tela atual para não acumular várias janelas abertas
         this.dispose();
     }//GEN-LAST:event_btParticipantesActionPerformed
 
@@ -446,7 +446,7 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
         // 2. Faz a nova tela aparecer na frente do usuário
         telaFinanciamento.setVisible(true);
 
-        // 3. (Opcional) Fecha a tela atual para não acumular várias janelas abertas
+        // 3.Fecha a tela atual para não acumular várias janelas abertas
         this.dispose();
     }//GEN-LAST:event_btFinanciamentosActionPerformed
 
@@ -457,7 +457,7 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
         // 2. Faz a nova tela aparecer na frente do usuário
         telaProduções.setVisible(true);
 
-        // 3. (Opcional) Fecha a tela atual para não acumular várias janelas abertas
+        // 3.Fecha a tela atual para não acumular várias janelas abertas
         this.dispose();
     }//GEN-LAST:event_btProduçõesActionPerformed
 
@@ -468,7 +468,7 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
         // 2. Faz a nova tela aparecer na frente do usuário
         telaRelatorio.setVisible(true);
 
-        // 3. (Opcional) Fecha a tela atual para não acumular várias janelas abertas
+        // 3.Fecha a tela atual para não acumular várias janelas abertas
         this.dispose();
     }//GEN-LAST:event_btRelatorioActionPerformed
 
