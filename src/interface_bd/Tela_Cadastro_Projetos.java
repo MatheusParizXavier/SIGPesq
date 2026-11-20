@@ -1,3 +1,5 @@
+package interface_bd;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -94,6 +96,9 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 btProjetosMouseEntered(evt);
             }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btProjetosMouseExited(evt);
+            }
         });
         btProjetos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -107,6 +112,14 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
         btParticipantes.setText("Participantes");
         btParticipantes.setBorderPainted(false);
         btParticipantes.setFocusPainted(false);
+        btParticipantes.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btParticipantesMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btParticipantesMouseExited(evt);
+            }
+        });
         btParticipantes.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btParticipantesActionPerformed(evt);
@@ -119,6 +132,14 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
         btFinanciamentos.setText("Financiamentos");
         btFinanciamentos.setBorderPainted(false);
         btFinanciamentos.setFocusPainted(false);
+        btFinanciamentos.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btFinanciamentosMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btFinanciamentosMouseExited(evt);
+            }
+        });
         btFinanciamentos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btFinanciamentosActionPerformed(evt);
@@ -131,6 +152,14 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
         btProduções.setText("Produções");
         btProduções.setBorderPainted(false);
         btProduções.setFocusPainted(false);
+        btProduções.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btProduçõesMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btProduçõesMouseExited(evt);
+            }
+        });
         btProduções.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btProduçõesActionPerformed(evt);
@@ -143,6 +172,14 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
         btRelatorio.setText("Relatorio");
         btRelatorio.setBorderPainted(false);
         btRelatorio.setFocusPainted(false);
+        btRelatorio.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btRelatorioMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btRelatorioMouseExited(evt);
+            }
+        });
         btRelatorio.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btRelatorioActionPerformed(evt);
@@ -175,7 +212,7 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel15)
                 .addGap(60, 60, 60)
-                .addComponent(btProjetos)
+                .addComponent(btProjetos, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btParticipantes)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -197,6 +234,14 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
         txtProjeto.setForeground(new java.awt.Color(220, 220, 220));
         txtProjeto.setText("Ex: Desenvolvimento de Ensino por meio de jogos");
         txtProjeto.setDisabledTextColor(new java.awt.Color(0, 0, 0));
+        txtProjeto.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtProjetoFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtProjetoFocusLost(evt);
+            }
+        });
         txtProjeto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtProjetoActionPerformed(evt);
@@ -214,6 +259,14 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
         txtDataInicio.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.DateFormatter(java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT))));
         txtDataInicio.setText("DD/MM/AAAA");
         txtDataInicio.setCursor(new java.awt.Cursor(java.awt.Cursor.TEXT_CURSOR));
+        txtDataInicio.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtDataInicioFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtDataInicioFocusLost(evt);
+            }
+        });
         txtDataInicio.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtDataInicioActionPerformed(evt);
@@ -224,6 +277,14 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
 
         txtDataTermino.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.DateFormatter(java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT))));
         txtDataTermino.setText("DD/MM/AAAA");
+        txtDataTermino.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtDataTerminoFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtDataTerminoFocusLost(evt);
+            }
+        });
 
         jLabel13.setText("Coordenador Responsavel (Docente): *");
 
@@ -318,15 +379,14 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(231, 231, 231)
+                        .addGap(237, 237, 237)
                         .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(18, 18, 18)
+                        .addGap(24, 24, 24)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                                 .addComponent(jSeparator1)
@@ -342,17 +402,16 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel1)
-                .addGap(9, 9, 9)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(17, 17, 17)
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(26, 26, 26)
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 21, Short.MAX_VALUE))
         );
 
         pack();
@@ -430,7 +489,7 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
 
     private void btParticipantesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btParticipantesActionPerformed
         // 1. Cria uma instância da nova tela que você quer abrir
-        Tela_Cadastro_Participante telaParticipante = new Tela_Cadastro_Participante();
+        Tela_Gerencia_Participante telaParticipante = new Tela_Gerencia_Participante();
 
         // 2. Faz a nova tela aparecer na frente do usuário
         telaParticipante.setVisible(true);
@@ -475,6 +534,85 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
     private void btProjetosMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btProjetosMouseEntered
         btProjetos.setBackground(new java.awt.Color(60,28,120));
     }//GEN-LAST:event_btProjetosMouseEntered
+
+    private void btProjetosMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btProjetosMouseExited
+        btProjetos.setBackground(new java.awt.Color(55,18,140));
+    }//GEN-LAST:event_btProjetosMouseExited
+
+    private void btParticipantesMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btParticipantesMouseEntered
+        btParticipantes.setBackground(new java.awt.Color(60,28,120));
+    }//GEN-LAST:event_btParticipantesMouseEntered
+
+    private void btParticipantesMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btParticipantesMouseExited
+        btParticipantes.setBackground(new java.awt.Color(55,18,140));
+    }//GEN-LAST:event_btParticipantesMouseExited
+
+    private void btFinanciamentosMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btFinanciamentosMouseEntered
+        btFinanciamentos.setBackground(new java.awt.Color(60,28,120));
+    }//GEN-LAST:event_btFinanciamentosMouseEntered
+
+    private void btFinanciamentosMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btFinanciamentosMouseExited
+        btFinanciamentos.setBackground(new java.awt.Color(55,18,140));
+    }//GEN-LAST:event_btFinanciamentosMouseExited
+
+    private void btProduçõesMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btProduçõesMouseEntered
+        btProduções.setBackground(new java.awt.Color(60,28,120));
+    }//GEN-LAST:event_btProduçõesMouseEntered
+
+    private void btProduçõesMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btProduçõesMouseExited
+        btProduções.setBackground(new java.awt.Color(55,18,140));
+    }//GEN-LAST:event_btProduçõesMouseExited
+
+    private void btRelatorioMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btRelatorioMouseEntered
+        btRelatorio.setBackground(new java.awt.Color(60,28,120));
+    }//GEN-LAST:event_btRelatorioMouseEntered
+
+    private void btRelatorioMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btRelatorioMouseExited
+        btRelatorio.setBackground(new java.awt.Color(55,18,140));
+    }//GEN-LAST:event_btRelatorioMouseExited
+
+    private void txtProjetoFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtProjetoFocusGained
+        if (txtProjeto.getText().equals("Ex: Desenvolvimento de Ensino por meio de jogos")) {
+            txtProjeto.setText("");
+            txtProjeto.setForeground(new java.awt.Color(0, 0, 0)); //preto
+        }
+    }//GEN-LAST:event_txtProjetoFocusGained
+
+    private void txtProjetoFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtProjetoFocusLost
+        // Se o usuário saiu da caixa e não digitou nada (ou apagou o que tinha), a dica volta em cinza
+        if (txtProjeto.getText().isEmpty()) {
+            txtProjeto.setForeground(new java.awt.Color(153, 153, 153)); // Cinza
+            txtProjeto.setText("Ex: Desenvolvimento de Ensino por meio de jogos");
+        }
+    }//GEN-LAST:event_txtProjetoFocusLost
+
+    private void txtDataInicioFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtDataInicioFocusGained
+        if (txtDataInicio.getText().equals("DD/MM/AAAA")) {
+            txtDataInicio.setText("");
+            txtDataInicio.setForeground(new java.awt.Color(0, 0, 0)); //preto
+        }
+    }//GEN-LAST:event_txtDataInicioFocusGained
+
+    private void txtDataInicioFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtDataInicioFocusLost
+        if (txtDataInicio.getText().isEmpty()) {
+            txtDataInicio.setForeground(new java.awt.Color(0, 0, 0)); // preto
+            txtDataInicio.setText("DD/MM/AAAA");
+        }
+    }//GEN-LAST:event_txtDataInicioFocusLost
+
+    private void txtDataTerminoFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtDataTerminoFocusGained
+        if (txtDataTermino.getText().equals("DD/MM/AAAA")) {
+            txtDataTermino.setText("");
+            txtDataTermino.setForeground(new java.awt.Color(0, 0, 0)); //preto
+        }
+    }//GEN-LAST:event_txtDataTerminoFocusGained
+
+    private void txtDataTerminoFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtDataTerminoFocusLost
+        if (txtDataTermino.getText().isEmpty()) {
+            txtDataTermino.setForeground(new java.awt.Color(0, 0, 0)); // preto
+            txtDataTermino.setText("DD/MM/AAAA");
+        }
+    }//GEN-LAST:event_txtDataTerminoFocusLost
 
     /**
      * @param args the command line arguments

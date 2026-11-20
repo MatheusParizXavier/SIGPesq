@@ -12,20 +12,25 @@ import javax.swing.JPanel;
 
 public class Interface_bd {
         
-    public static void main(String[] args) {
-        JFrame janela = new JFrame("Sistema de Gerenciamento de Projetos de Pesquisa Universitários (SIGPesq)");
-        janela.setSize(1200, 800);
-        janela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    public static void main(String[] args) {       
+        // 1. Aplica o visual moderno do Windows
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Windows".equals(info.getName())) { 
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (Exception ex) {
+            java.util.logging.Logger.getLogger(Interface_bd.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
 
-        JPanel painel = new JPanel();
-        JLabel rotulo = new JLabel("Cadastro de Novo Projeto");
-        JButton botao = new JButton("Clique aqui");
-
-        painel.add(rotulo);
-        painel.add(botao);
-        janela.add(painel);
-
-        janela.setVisible(true);
+        // 2. Inicia o programa abrindo a tela de Login (Main_Menu)
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                new Main_Menu().setVisible(true);
+            }
+        });  
     }
     
 }
