@@ -196,27 +196,29 @@ public class Tela_Produções extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel30, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 566, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jSeparator1)
+                .addGap(9, 9, 9))
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(layout.createSequentialGroup()
                     .addGap(278, 278, 278)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 307, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGap(3, 3, 3)))
+                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 307, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(238, Short.MAX_VALUE)))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel30, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 12, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(61, 61, 61)
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 4, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(layout.createSequentialGroup()
                     .addGap(23, 23, 23)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                    .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(600, Short.MAX_VALUE)))
+                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(610, Short.MAX_VALUE)))
         );
 
         pack();
@@ -353,127 +355,15 @@ public class Tela_Produções extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btFinanciamentos;
-    private javax.swing.JButton btFinanciamentos1;
-    private javax.swing.JButton btFinanciamentos17;
-    private javax.swing.JButton btFinanciamentos18;
-    private javax.swing.JButton btFinanciamentos19;
-    private javax.swing.JButton btFinanciamentos2;
-    private javax.swing.JButton btFinanciamentos20;
-    private javax.swing.JButton btFinanciamentos21;
-    private javax.swing.JButton btFinanciamentos22;
-    private javax.swing.JButton btFinanciamentos23;
-    private javax.swing.JButton btFinanciamentos24;
-    private javax.swing.JButton btFinanciamentos25;
-    private javax.swing.JButton btFinanciamentos26;
-    private javax.swing.JButton btFinanciamentos27;
     private javax.swing.JButton btFinanciamentos28;
-    private javax.swing.JButton btParticipantes;
-    private javax.swing.JButton btParticipantes1;
-    private javax.swing.JButton btParticipantes17;
-    private javax.swing.JButton btParticipantes18;
-    private javax.swing.JButton btParticipantes19;
-    private javax.swing.JButton btParticipantes2;
-    private javax.swing.JButton btParticipantes20;
-    private javax.swing.JButton btParticipantes21;
-    private javax.swing.JButton btParticipantes22;
-    private javax.swing.JButton btParticipantes23;
-    private javax.swing.JButton btParticipantes24;
-    private javax.swing.JButton btParticipantes25;
-    private javax.swing.JButton btParticipantes26;
-    private javax.swing.JButton btParticipantes27;
     private javax.swing.JButton btParticipantes28;
-    private javax.swing.JButton btProduções;
-    private javax.swing.JButton btProduções1;
-    private javax.swing.JButton btProduções17;
-    private javax.swing.JButton btProduções18;
-    private javax.swing.JButton btProduções19;
-    private javax.swing.JButton btProduções2;
-    private javax.swing.JButton btProduções20;
-    private javax.swing.JButton btProduções21;
-    private javax.swing.JButton btProduções22;
-    private javax.swing.JButton btProduções23;
-    private javax.swing.JButton btProduções24;
-    private javax.swing.JButton btProduções25;
-    private javax.swing.JButton btProduções26;
-    private javax.swing.JButton btProduções27;
     private javax.swing.JButton btProduções28;
-    private javax.swing.JButton btProjetos;
-    private javax.swing.JButton btProjetos1;
-    private javax.swing.JButton btProjetos17;
-    private javax.swing.JButton btProjetos18;
-    private javax.swing.JButton btProjetos19;
-    private javax.swing.JButton btProjetos2;
-    private javax.swing.JButton btProjetos20;
-    private javax.swing.JButton btProjetos21;
-    private javax.swing.JButton btProjetos22;
-    private javax.swing.JButton btProjetos23;
-    private javax.swing.JButton btProjetos24;
-    private javax.swing.JButton btProjetos25;
-    private javax.swing.JButton btProjetos26;
-    private javax.swing.JButton btProjetos27;
     private javax.swing.JButton btProjetos28;
-    private javax.swing.JButton btRelatorio;
-    private javax.swing.JButton btRelatorio1;
-    private javax.swing.JButton btRelatorio17;
-    private javax.swing.JButton btRelatorio18;
-    private javax.swing.JButton btRelatorio19;
-    private javax.swing.JButton btRelatorio2;
-    private javax.swing.JButton btRelatorio20;
-    private javax.swing.JButton btRelatorio21;
-    private javax.swing.JButton btRelatorio22;
-    private javax.swing.JButton btRelatorio23;
-    private javax.swing.JButton btRelatorio24;
-    private javax.swing.JButton btRelatorio25;
-    private javax.swing.JButton btRelatorio26;
-    private javax.swing.JButton btRelatorio27;
     private javax.swing.JButton btRelatorio28;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel15;
-    private javax.swing.JLabel jLabel16;
-    private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel42;
-    private javax.swing.JLabel jLabel43;
-    private javax.swing.JLabel jLabel44;
-    private javax.swing.JLabel jLabel45;
-    private javax.swing.JLabel jLabel46;
-    private javax.swing.JLabel jLabel47;
-    private javax.swing.JLabel jLabel48;
-    private javax.swing.JLabel jLabel49;
-    private javax.swing.JLabel jLabel50;
-    private javax.swing.JLabel jLabel51;
-    private javax.swing.JLabel jLabel52;
-    private javax.swing.JLabel jLabel53;
-    private javax.swing.JLabel jLabel54;
-    private javax.swing.JLabel jLabel55;
-    private javax.swing.JLabel jLabel56;
-    private javax.swing.JLabel jLabel57;
-    private javax.swing.JLabel jLabel58;
-    private javax.swing.JLabel jLabel59;
-    private javax.swing.JLabel jLabel60;
-    private javax.swing.JLabel jLabel61;
-    private javax.swing.JLabel jLabel62;
-    private javax.swing.JLabel jLabel63;
     private javax.swing.JLabel jLabel64;
     private javax.swing.JLabel jLabel65;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
-    private javax.swing.JPanel jPanel19;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel20;
-    private javax.swing.JPanel jPanel21;
-    private javax.swing.JPanel jPanel22;
-    private javax.swing.JPanel jPanel23;
-    private javax.swing.JPanel jPanel24;
-    private javax.swing.JPanel jPanel25;
-    private javax.swing.JPanel jPanel26;
-    private javax.swing.JPanel jPanel27;
-    private javax.swing.JPanel jPanel28;
-    private javax.swing.JPanel jPanel29;
-    private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel30;
-    private javax.swing.JPanel jPanel4;
     private javax.swing.JSeparator jSeparator1;
     // End of variables declaration//GEN-END:variables
 }
