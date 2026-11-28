@@ -37,11 +37,27 @@ public class Tela_Financiamento extends javax.swing.JFrame {
         btFinanciamentos17 = new javax.swing.JButton();
         btProduções17 = new javax.swing.JButton();
         btRelatorio17 = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jPanel21 = new javax.swing.JPanel();
+        jLabel9 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        CbAgFinanciadora = new javax.swing.JComboBox<>();
+        jLabel8 = new javax.swing.JLabel();
+        CbBeneficiado = new javax.swing.JComboBox<>();
+        jLabel11 = new javax.swing.JLabel();
+        TxtFomento = new javax.swing.JTextField();
+        jLabel10 = new javax.swing.JLabel();
+        TxtFinanciamento = new javax.swing.JTextField();
+        jLabel12 = new javax.swing.JLabel();
+        jLabel13 = new javax.swing.JLabel();
+        jFormattedTextField1 = new javax.swing.JFormattedTextField();
+        jFormattedTextField2 = new javax.swing.JFormattedTextField();
+        BtSalvarFinanciamento = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        jLabel2.setText("Cadastro de Novo Projeto");
+        jLabel2.setText("Cadastro de Financiamento");
 
         jPanel19.setBackground(new java.awt.Color(55, 18, 140));
 
@@ -190,33 +206,136 @@ public class Tela_Financiamento extends javax.swing.JFrame {
                 .addContainerGap(308, Short.MAX_VALUE))
         );
 
+        jPanel21.setBackground(new java.awt.Color(248, 248, 248));
+
+        jLabel7.setText("Agência Financiadora: *");
+
+        CbAgFinanciadora.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        jLabel8.setText("Projeto Beneficiado: *");
+
+        CbBeneficiado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        jLabel11.setText("Tipo de Fomento: *");
+
+        jLabel10.setText("Valor total (R$): *");
+
+        TxtFinanciamento.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                TxtFinanciamentoActionPerformed(evt);
+            }
+        });
+
+        jLabel12.setText("Início da Vigência: ");
+
+        jLabel13.setText("Fim da Vigência:");
+
+        jFormattedTextField1.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.DateFormatter(java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT))));
+
+        jFormattedTextField2.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.DateFormatter(java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT))));
+
+        BtSalvarFinanciamento.setText("Salvar");
+
+        javax.swing.GroupLayout jPanel21Layout = new javax.swing.GroupLayout(jPanel21);
+        jPanel21.setLayout(jPanel21Layout);
+        jPanel21Layout.setHorizontalGroup(
+            jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel21Layout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(BtSalvarFinanciamento)
+                    .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(CbAgFinanciadora, 0, 532, Short.MAX_VALUE)
+                        .addComponent(CbBeneficiado, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(TxtFomento)
+                        .addComponent(TxtFinanciamento)
+                        .addGroup(jPanel21Layout.createSequentialGroup()
+                            .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(jLabel9))
+                        .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel21Layout.createSequentialGroup()
+                            .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jFormattedTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGap(35, 35, 35)
+                            .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabel13)
+                                .addComponent(jFormattedTextField2)))))
+                .addContainerGap(16, Short.MAX_VALUE))
+        );
+        jPanel21Layout.setVerticalGroup(
+            jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel21Layout.createSequentialGroup()
+                .addGap(25, 25, 25)
+                .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel7)
+                    .addComponent(jLabel9))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(CbAgFinanciadora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel8)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(CbBeneficiado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel11)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(TxtFomento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel10)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(TxtFinanciamento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel12)
+                    .addComponent(jLabel13))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jFormattedTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jFormattedTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(BtSalvarFinanciamento)
+                .addContainerGap(42, Short.MAX_VALUE))
+        );
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel19, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 560, Short.MAX_VALUE))
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
-                    .addGap(290, 290, 290)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 307, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGap(3, 3, 3)))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(34, 34, 34)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jSeparator1)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jPanel21, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 307, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(0, 0, Short.MAX_VALUE)))))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel19, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 24, Short.MAX_VALUE))
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
-                    .addGap(23, 23, 23)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                    .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(612, Short.MAX_VALUE)))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(32, 32, 32)
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel21, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -317,6 +436,10 @@ public class Tela_Financiamento extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btRelatorio17ActionPerformed
 
+    private void TxtFinanciamentoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TxtFinanciamentoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TxtFinanciamentoActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -353,143 +476,31 @@ public class Tela_Financiamento extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btFinanciamentos;
-    private javax.swing.JButton btFinanciamentos10;
-    private javax.swing.JButton btFinanciamentos11;
-    private javax.swing.JButton btFinanciamentos12;
-    private javax.swing.JButton btFinanciamentos13;
-    private javax.swing.JButton btFinanciamentos14;
-    private javax.swing.JButton btFinanciamentos15;
-    private javax.swing.JButton btFinanciamentos16;
+    private javax.swing.JButton BtSalvarFinanciamento;
+    private javax.swing.JComboBox<String> CbAgFinanciadora;
+    private javax.swing.JComboBox<String> CbBeneficiado;
+    private javax.swing.JTextField TxtFinanciamento;
+    private javax.swing.JTextField TxtFomento;
     private javax.swing.JButton btFinanciamentos17;
-    private javax.swing.JButton btFinanciamentos2;
-    private javax.swing.JButton btFinanciamentos3;
-    private javax.swing.JButton btFinanciamentos4;
-    private javax.swing.JButton btFinanciamentos5;
-    private javax.swing.JButton btFinanciamentos6;
-    private javax.swing.JButton btFinanciamentos7;
-    private javax.swing.JButton btFinanciamentos8;
-    private javax.swing.JButton btFinanciamentos9;
-    private javax.swing.JButton btParticipantes;
-    private javax.swing.JButton btParticipantes10;
-    private javax.swing.JButton btParticipantes11;
-    private javax.swing.JButton btParticipantes12;
-    private javax.swing.JButton btParticipantes13;
-    private javax.swing.JButton btParticipantes14;
-    private javax.swing.JButton btParticipantes15;
-    private javax.swing.JButton btParticipantes16;
     private javax.swing.JButton btParticipantes17;
-    private javax.swing.JButton btParticipantes2;
-    private javax.swing.JButton btParticipantes3;
-    private javax.swing.JButton btParticipantes4;
-    private javax.swing.JButton btParticipantes5;
-    private javax.swing.JButton btParticipantes6;
-    private javax.swing.JButton btParticipantes7;
-    private javax.swing.JButton btParticipantes8;
-    private javax.swing.JButton btParticipantes9;
-    private javax.swing.JButton btProduções;
-    private javax.swing.JButton btProduções10;
-    private javax.swing.JButton btProduções11;
-    private javax.swing.JButton btProduções12;
-    private javax.swing.JButton btProduções13;
-    private javax.swing.JButton btProduções14;
-    private javax.swing.JButton btProduções15;
-    private javax.swing.JButton btProduções16;
     private javax.swing.JButton btProduções17;
-    private javax.swing.JButton btProduções2;
-    private javax.swing.JButton btProduções3;
-    private javax.swing.JButton btProduções4;
-    private javax.swing.JButton btProduções5;
-    private javax.swing.JButton btProduções6;
-    private javax.swing.JButton btProduções7;
-    private javax.swing.JButton btProduções8;
-    private javax.swing.JButton btProduções9;
-    private javax.swing.JButton btProjetos;
-    private javax.swing.JButton btProjetos10;
-    private javax.swing.JButton btProjetos11;
-    private javax.swing.JButton btProjetos12;
-    private javax.swing.JButton btProjetos13;
-    private javax.swing.JButton btProjetos14;
-    private javax.swing.JButton btProjetos15;
-    private javax.swing.JButton btProjetos16;
     private javax.swing.JButton btProjetos17;
-    private javax.swing.JButton btProjetos2;
-    private javax.swing.JButton btProjetos3;
-    private javax.swing.JButton btProjetos4;
-    private javax.swing.JButton btProjetos5;
-    private javax.swing.JButton btProjetos6;
-    private javax.swing.JButton btProjetos7;
-    private javax.swing.JButton btProjetos8;
-    private javax.swing.JButton btProjetos9;
-    private javax.swing.JButton btRelatorio;
-    private javax.swing.JButton btRelatorio10;
-    private javax.swing.JButton btRelatorio11;
-    private javax.swing.JButton btRelatorio12;
-    private javax.swing.JButton btRelatorio13;
-    private javax.swing.JButton btRelatorio14;
-    private javax.swing.JButton btRelatorio15;
-    private javax.swing.JButton btRelatorio16;
     private javax.swing.JButton btRelatorio17;
-    private javax.swing.JButton btRelatorio2;
-    private javax.swing.JButton btRelatorio3;
-    private javax.swing.JButton btRelatorio4;
-    private javax.swing.JButton btRelatorio5;
-    private javax.swing.JButton btRelatorio6;
-    private javax.swing.JButton btRelatorio7;
-    private javax.swing.JButton btRelatorio8;
-    private javax.swing.JButton btRelatorio9;
+    private javax.swing.JFormattedTextField jFormattedTextField1;
+    private javax.swing.JFormattedTextField jFormattedTextField2;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel15;
-    private javax.swing.JLabel jLabel17;
-    private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel20;
-    private javax.swing.JLabel jLabel21;
-    private javax.swing.JLabel jLabel22;
-    private javax.swing.JLabel jLabel23;
-    private javax.swing.JLabel jLabel24;
-    private javax.swing.JLabel jLabel25;
-    private javax.swing.JLabel jLabel26;
-    private javax.swing.JLabel jLabel27;
-    private javax.swing.JLabel jLabel28;
-    private javax.swing.JLabel jLabel29;
-    private javax.swing.JLabel jLabel30;
-    private javax.swing.JLabel jLabel31;
-    private javax.swing.JLabel jLabel32;
-    private javax.swing.JLabel jLabel33;
-    private javax.swing.JLabel jLabel34;
-    private javax.swing.JLabel jLabel35;
-    private javax.swing.JLabel jLabel36;
-    private javax.swing.JLabel jLabel37;
-    private javax.swing.JLabel jLabel38;
-    private javax.swing.JLabel jLabel39;
-    private javax.swing.JLabel jLabel40;
-    private javax.swing.JLabel jLabel41;
     private javax.swing.JLabel jLabel42;
     private javax.swing.JLabel jLabel43;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
-    private javax.swing.JPanel jPanel10;
-    private javax.swing.JPanel jPanel11;
-    private javax.swing.JPanel jPanel12;
-    private javax.swing.JPanel jPanel13;
-    private javax.swing.JPanel jPanel14;
-    private javax.swing.JPanel jPanel15;
-    private javax.swing.JPanel jPanel16;
-    private javax.swing.JPanel jPanel17;
-    private javax.swing.JPanel jPanel18;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel19;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
-    private javax.swing.JPanel jPanel7;
-    private javax.swing.JPanel jPanel8;
-    private javax.swing.JPanel jPanel9;
+    private javax.swing.JPanel jPanel21;
     private javax.swing.JSeparator jSeparator1;
     // End of variables declaration//GEN-END:variables
 }
