@@ -15,6 +15,59 @@ public class Tela_Gerenciar_Projeto extends javax.swing.JFrame {
      */
     public Tela_Gerenciar_Projeto() {
         initComponents();
+        
+        carregarProjetos();
+        carregarParticipantes();
+        
+        CBFunção.removeAllItems();
+        CBFunção.addItem("Pesquisador");
+        CBFunção.addItem("Bolsista");
+        CBFunção.addItem("Voluntário");
+        
+    }
+    
+    private void carregarProjetos() {
+        CBProjeto.removeAllItems(); 
+        CBProjeto.addItem("Selecione um Projeto...");
+        
+        java.sql.Connection con = ConexaoBD.conectar();
+        if (con == null) return;
+        
+        try {
+            String sql = "SELECT codigoProjeto, titulo FROM PROJETO";
+            java.sql.PreparedStatement stmt = con.prepareStatement(sql);
+            java.sql.ResultSet rs = stmt.executeQuery();
+            
+            while (rs.next()) {
+                CBProjeto.addItem(rs.getInt("codigoProjeto") + " - " + rs.getString("titulo"));
+            }
+            
+            rs.close(); stmt.close(); con.close();
+        } catch (java.sql.SQLException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao carregar os projetos: " + e.getMessage());
+        }
+    }
+    
+    private void carregarParticipantes() {
+        CBParticipante.removeAllItems();
+        CBParticipante.addItem("Selecione um Participante...");
+        
+        java.sql.Connection con = ConexaoBD.conectar();
+        if (con == null) return;
+        
+        try {
+            String sql = "SELECT cpf, nome FROM PARTICIPANTES";
+            java.sql.PreparedStatement stmt = con.prepareStatement(sql);
+            java.sql.ResultSet rs = stmt.executeQuery();
+            
+            while (rs.next()) {
+                CBParticipante.addItem(rs.getString("cpf") + " - " + rs.getString("nome"));
+            }
+            
+            rs.close(); stmt.close(); con.close();
+        } catch (java.sql.SQLException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao carregar os participantes: " + e.getMessage());
+        }
     }
     
     private void carregarEquipe(int codigoproj){
@@ -23,6 +76,33 @@ public class Tela_Gerenciar_Projeto extends javax.swing.JFrame {
         
         java.sql.Connection con = interface_bd.ConexaoBD.conectar();
         if(con == null) return;
+        
+        try{
+            String sql = "SELECT p.nome, e.dataEntrada, e.dataSaida " + "FROM UNIAO_PARTICIPANTE e " + "INNER JOIN PARTICIPANTES p ON e.cpfParticipante = p.cpf " + "WHERE e.codigoProjeto = ?";
+            java.sql.PreparedStatement stmt = con.prepareStatement(sql);
+            stmt.setInt(1, codigoproj);
+            java.sql.ResultSet rs = stmt.executeQuery();
+            
+            java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+            
+            while(rs.next()){
+                java.sql.Date dtEntrada = rs.getDate("dataEntrada");
+                java.sql.Date dtSaida = rs.getDate("dataSaida");
+                
+                String strEntrada = (dtEntrada != null) ? sdf.format(dtEntrada) : "-";
+                String strSaida =(dtSaida != null) ? sdf.format(dtSaida) : "Ativo";
+                
+                modelo.addRow(new Object[]{rs.getString("nome"), strEntrada, strSaida});
+                
+            }
+            
+            rs.close();
+            stmt.close();
+            con.close();
+            
+        }catch(java.sql.SQLException e){
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao carregar equipe:\n" + e.getMessage());
+        }
     }
 
     /**
@@ -463,7 +543,11 @@ public class Tela_Gerenciar_Projeto extends javax.swing.JFrame {
     }//GEN-LAST:event_btRelatorio8ActionPerformed
 
     private void CBProjetoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CBProjetoActionPerformed
-        // TODO add your handling code here:
+        if(CBProjeto.getSelectedIndex()>0){
+            String infProj = CBProjeto.getSelectedItem().toString();
+            int idProjeto = Integer.parseInt(infProj.split(" - ")[0]);
+            carregarEquipe(idProjeto);
+        }
     }//GEN-LAST:event_CBProjetoActionPerformed
 
     private void btVincularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btVincularActionPerformed
@@ -515,7 +599,13 @@ public class Tela_Gerenciar_Projeto extends javax.swing.JFrame {
             stmt.setString(2, cpfPart);
             stmt.setString(3, funcao);
             stmt.setDate(4, sqlDtEntrada);
-            stmt.setDate(4, sqlDtSaida); //se for null, o JDBC envia null automaticamente
+            
+            if(sqlDtSaida == null){
+                stmt.setNull(5, java.sql.Types.DATE);
+            }else{
+                stmt.setDate(5, sqlDtSaida);
+            }
+            
             
             stmt.execute();
             javax.swing.JOptionPane.showMessageDialog(this, "Participante vinculado!");
