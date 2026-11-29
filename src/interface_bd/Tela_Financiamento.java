@@ -1,5 +1,10 @@
 package interface_bd;
 
+import java.text.ParseException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JOptionPane;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -11,12 +16,63 @@ package interface_bd;
  */
 public class Tela_Financiamento extends javax.swing.JFrame {
 
-    /**
-     * Creates new form Tela_Financiamento
-     */
     public Tela_Financiamento() {
         initComponents();
+        carregarAgencias();
+        carregarProjetos();
     }
+    
+    //função responsavel por carregar as agencias da tabela Agencia_Financiadora.
+    private void carregarAgencias(){
+        CbAgFinanciadora.removeAllItems();
+        CbAgFinanciadora.addItem("Selecione uma Agência");
+        
+        java.sql.Connection con = ConexaoBD.conectar();
+        if(con == null) return;
+        
+        try{
+            String sql = "SELECT codigoAgencia, nome FROM AGENCIA_FINANCIADORA";
+            java.sql.PreparedStatement stmt = con.prepareStatement(sql);
+            java.sql.ResultSet rs = stmt.executeQuery();
+            
+            while(rs.next()){
+                CbAgFinanciadora.addItem(rs.getInt("codigoAgencia") + " - " + rs.getString("nome"));
+                
+            }
+            
+            rs.close();
+            stmt.close();
+            con.close();
+        }catch (java.sql.SQLException e){}
+    }
+    
+    //função resposavel por carregar os projetos da tabela projeto.
+    
+    private void carregarProjetos(){
+        CbBeneficiado.removeAllItems();
+        CbBeneficiado.addItem("Selecione um Projeto");
+        
+        java.sql.Connection con = ConexaoBD.conectar();
+        
+        if(con == null) return;
+        
+        try{
+            String sql = "SELECT codigoProjeto, titulo FROM PROJETO";
+            java.sql.PreparedStatement stmt = con.prepareStatement(sql);
+            java.sql.ResultSet rs = stmt.executeQuery();
+            
+            while(rs.next()){
+                CbBeneficiado.addItem(rs.getInt("codigoProjeto") + " - " + rs.getString("titulo"));
+                
+            }
+            rs.close();
+            stmt.close();
+            con.close();
+        }catch (java.sql.SQLException e){}
+    }
+    
+    
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -50,8 +106,8 @@ public class Tela_Financiamento extends javax.swing.JFrame {
         TxtFinanciamento = new javax.swing.JTextField();
         jLabel12 = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
-        jFormattedTextField1 = new javax.swing.JFormattedTextField();
-        jFormattedTextField2 = new javax.swing.JFormattedTextField();
+        txtInicio = new javax.swing.JFormattedTextField();
+        txtFim = new javax.swing.JFormattedTextField();
         BtSalvarFinanciamento = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -230,11 +286,16 @@ public class Tela_Financiamento extends javax.swing.JFrame {
 
         jLabel13.setText("Fim da Vigência:");
 
-        jFormattedTextField1.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.DateFormatter(java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT))));
+        txtInicio.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.DateFormatter(java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT))));
 
-        jFormattedTextField2.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.DateFormatter(java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT))));
+        txtFim.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.DateFormatter(java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT))));
 
         BtSalvarFinanciamento.setText("Salvar");
+        BtSalvarFinanciamento.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtSalvarFinanciamentoActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel21Layout = new javax.swing.GroupLayout(jPanel21);
         jPanel21.setLayout(jPanel21Layout);
@@ -259,11 +320,11 @@ public class Tela_Financiamento extends javax.swing.JFrame {
                         .addGroup(jPanel21Layout.createSequentialGroup()
                             .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                 .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jFormattedTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(txtInicio, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGap(35, 35, 35)
                             .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                 .addComponent(jLabel13)
-                                .addComponent(jFormattedTextField2)))))
+                                .addComponent(txtFim)))))
                 .addContainerGap(16, Short.MAX_VALUE))
         );
         jPanel21Layout.setVerticalGroup(
@@ -293,8 +354,8 @@ public class Tela_Financiamento extends javax.swing.JFrame {
                     .addComponent(jLabel13))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jFormattedTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jFormattedTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtInicio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtFim, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(BtSalvarFinanciamento)
                 .addContainerGap(42, Short.MAX_VALUE))
@@ -440,6 +501,88 @@ public class Tela_Financiamento extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_TxtFinanciamentoActionPerformed
 
+    private void BtSalvarFinanciamentoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtSalvarFinanciamentoActionPerformed
+        String agencia = CbAgFinanciadora.getSelectedItem().toString();
+        String projeto = CbBeneficiado.getSelectedItem().toString();
+        String tipoFomento = TxtFomento.getText().trim();
+        String valor = TxtFinanciamento.getText().trim();
+        String dataInicio = txtInicio.getText().trim();
+        String dataFim = txtFim.getText().trim();
+        
+        if(agencia.startsWith("Selecione") || projeto.startsWith("Selecione") || tipoFomento.isEmpty() || valor.isEmpty()){
+            javax.swing.JOptionPane.showMessageDialog(this, "Preencha todos os campos obrigatorios", "AVISO", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        //Pega os IDs das Agencias e Projetos
+        int idAgencia = Integer.parseInt(agencia.split(" - ")[0]);
+        
+        //Converte o valor para numero
+        double valorTotal = 0;
+        
+        try{
+            valorTotal = Double.parseDouble(valor.replace(",", "."));
+        }catch(NumberFormatException e){
+            javax.swing.JOptionPane.showMessageDialog(this, "Deve ser um numero", "Erro", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        // Valida as Datas
+        
+        java.sql.Date sqlDataInicio = null;
+        java.sql.Date sqlDataFim = null;
+        
+        try{
+            java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+            sdf.setLenient(false);
+            java.util.Date DataIni = sdf.parse(dataInicio);
+            java.util.Date DataFim = sdf.parse(dataFim);
+            
+            if(DataFim.before(DataIni)){
+                javax.swing.JOptionPane.showMessageDialog(this, "A Vigência final não pode ser anterior à inicial", "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            sqlDataInicio = new java.sql.Date(DataIni.getTime());
+            sqlDataFim = new java.sql.Date(DataFim.getTime());
+        }catch(java.text.ParseException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Datas no formato inválido (DD/MM/AAAA)", "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        //Inserção no Banco de Dados.
+        
+        java.sql.Connection con = ConexaoBD.conectar();
+        if(con == null)return;
+        
+        try{
+            String sql = "INSERT INTO FINANCIAMENTO (codigoAgencia, tipoFomento, valorTotal, inicioPeriodoVigencia, FinalPeriodoVigencia) VALUES (?,?,?,?,?)";
+            java.sql.PreparedStatement stmt = con.prepareStatement(sql);
+            
+            stmt.setInt(1, idAgencia);
+            stmt.setString(2, tipoFomento);
+            stmt.setDouble(3, valorTotal);
+            stmt.setDate(4, sqlDataInicio);
+            stmt.setDate(5, sqlDataFim);
+            
+            stmt.execute();
+            javax.swing.JOptionPane.showMessageDialog(this, "Financiamento Cadastrado com sucesso", "Sucesso", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            
+            //limpa os campos
+            
+            CbAgFinanciadora.setSelectedIndex(0);
+            CbBeneficiado.setSelectedIndex(0);
+            TxtFomento.setText("");
+            TxtFinanciamento.setText("");
+            txtInicio.setText("");
+            txtFim.setText("");
+            
+            stmt.close();
+            con.close();
+        }catch (java.sql.SQLException e){
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao gravar: \n" + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_BtSalvarFinanciamentoActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -486,8 +629,6 @@ public class Tela_Financiamento extends javax.swing.JFrame {
     private javax.swing.JButton btProduções17;
     private javax.swing.JButton btProjetos17;
     private javax.swing.JButton btRelatorio17;
-    private javax.swing.JFormattedTextField jFormattedTextField1;
-    private javax.swing.JFormattedTextField jFormattedTextField2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -502,5 +643,7 @@ public class Tela_Financiamento extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel19;
     private javax.swing.JPanel jPanel21;
     private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JFormattedTextField txtFim;
+    private javax.swing.JFormattedTextField txtInicio;
     // End of variables declaration//GEN-END:variables
 }

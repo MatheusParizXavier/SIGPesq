@@ -4,6 +4,8 @@
  */
 package interface_bd;
 
+import interface_bd.ConexaoBD;
+
 /**
  *
  * @author mathe
@@ -15,7 +17,38 @@ public class Tela_Gerencia_Participante extends javax.swing.JFrame {
      */
     public Tela_Gerencia_Participante() {
         initComponents();
+        carregarTabela("");
     }
+    
+    private void carregarTabela(String termoBusca){
+        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) TbParticipante.getModel();
+        modelo.setNumRows(0);
+        
+        java.sql.Connection con = ConexaoBD.conectar();
+        if(con == null)return;
+        
+        try{
+            String sql = "SELECT cpf, nome, email_institucional, tipo FROM PARTICIPANTES WHERE nome LIKE ?";
+            java.sql.PreparedStatement stmt = con.prepareStatement(sql);
+            stmt.setString(1, "%" + termoBusca + "%");
+            
+            java.sql.ResultSet rs = stmt.executeQuery();
+            
+            while(rs.next()){
+                String tipoBanco = rs.getString("tipo");
+                String tipoCompleto = "Docente";
+                if(tipoBanco.equals("A")) tipoCompleto = "Técnico";
+                
+                modelo.addRow(new Object[]{rs.getString("cpf"), rs.getString("nome"), rs.getString("email_institucional"), tipoCompleto});
+            }
+
+            rs.close();
+            stmt.close();
+            con.close();
+        }catch(java.sql.SQLException e){
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao carregar a tabela:\n" + e.getMessage());
+        }
+    } 
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -80,7 +113,7 @@ public class Tela_Gerencia_Participante extends javax.swing.JFrame {
         txtBuscar = new javax.swing.JTextField();
         btBuscar = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        TbParticipante = new javax.swing.JTable();
         btNovo = new javax.swing.JButton();
         btEditar = new javax.swing.JButton();
         btExcluir = new javax.swing.JButton();
@@ -800,8 +833,8 @@ public class Tela_Gerencia_Participante extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jTable1.setBackground(new java.awt.Color(248, 248, 248));
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        TbParticipante.setBackground(new java.awt.Color(248, 248, 248));
+        TbParticipante.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -809,10 +842,10 @@ public class Tela_Gerencia_Participante extends javax.swing.JFrame {
                 {null, null, null, null}
             },
             new String [] {
-                "CPF", "Nome", "Tipo", "Departamento"
+                "CPF", "Nome", "E-mail", "Tipo"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(TbParticipante);
 
         btNovo.setText("Novo");
         btNovo.addActionListener(new java.awt.event.ActionListener() {
@@ -1194,6 +1227,7 @@ public class Tela_Gerencia_Participante extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTable TbParticipante;
     private javax.swing.JButton btBuscar;
     private javax.swing.JButton btBuscar1;
     private javax.swing.JButton btBuscar2;
@@ -1246,7 +1280,6 @@ public class Tela_Gerencia_Participante extends javax.swing.JFrame {
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JSeparator jSeparator3;
     private javax.swing.JSeparator jSeparator4;
-    private javax.swing.JTable jTable1;
     private javax.swing.JTable jTable2;
     private javax.swing.JTable jTable3;
     private javax.swing.JTextField txtBuscar;

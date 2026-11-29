@@ -17,12 +17,41 @@ import javax.swing.JOptionPane;
 
 public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
 
-    /**
-     * Creates new form Tela_Cadastro_Projetos
-     */
     public Tela_Cadastro_Projetos() {
         initComponents();
+        carregarCoordenadores();//Garante que ja tenha docentes no comboboc
     }
+    
+    //Função que garante que ja tenha os coordenadores
+    private void carregarCoordenadores(){
+        cbCoordenador.removeAllItems();
+        cbCoordenador.addItem("Selecione um Coordenador");
+        
+        java.sql.Connection con = ConexaoBD.conectar();
+        if(con == null) return;
+        
+        try{
+            //Garante que apenas Coordenadores apareçam
+            String sql = "SELECT cpf, nome FROM PARTICIPANTES WHERE tipo = 'D'";
+            java.sql.PreparedStatement stmt = con.prepareStatement(sql);
+            java.sql.ResultSet rs = stmt.executeQuery();
+            
+            while(rs.next()){
+                //Guarda o CPF e nome juntos na lista
+                cbCoordenador.addItem(rs.getString("cpf") + " - " + rs.getString("nome"));
+                
+            }
+            
+            rs.close();
+            stmt.close();
+            con.close();
+            
+        }catch(java.sql.SQLException e){
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao carregar coordenadores: " + e.getMessage());
+        }
+    }
+    
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -59,7 +88,7 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
         jLabel13 = new javax.swing.JLabel();
         cbCoordenador = new javax.swing.JComboBox<>();
         jLabel14 = new javax.swing.JLabel();
-        cbSituação = new javax.swing.JComboBox<>();
+        cbSituacao = new javax.swing.JComboBox<>();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
         btGerenciar = new javax.swing.JButton();
@@ -293,7 +322,7 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
 
         jLabel14.setText("Situação: *");
 
-        cbSituação.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Em andamento", "Finalizado" }));
+        cbSituacao.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Em andamento", "Finalizado" }));
 
         jButton1.setText("Cancelar");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
@@ -341,7 +370,7 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
                                 .addComponent(jLabel13)
                                 .addComponent(cbCoordenador, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(jScrollPane1))
-                            .addComponent(cbSituação, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(cbSituacao, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addContainerGap(24, Short.MAX_VALUE))
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -381,12 +410,13 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(jLabel14)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cbSituação, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(cbSituacao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btGerenciar, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btGerenciar, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(25, 25, 25))
         );
 
@@ -446,50 +476,83 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-// 1. Validação de Preenchimento Obrigatório
-        if (txtProjeto.getText().trim().isEmpty() || cbCoordenador.getSelectedIndex() == 0) {
-            JOptionPane.showMessageDialog(this, "Preencha o título e selecione um coordenador!", "Aviso", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-
-        // 2. Aplicação da RN03 (Coerência Temporal)
-        SimpleDateFormat formatoData = new SimpleDateFormat("dd/MM/yyyy");
-        formatoData.setLenient(false); // Impede datas falsas como 32/01/2026
-
-        try {
-            Date dataInicio = formatoData.parse(txtDataInicio.getText());
-            Date dataTermino = formatoData.parse(txtDataTermino.getText());
-
-            // A regra de negócio bloqueando datas incoerentes
-            if (dataTermino.before(dataInicio)) {
-                JOptionPane.showMessageDialog(this, 
-                    "Erro RN03: A data de término não pode ser anterior à data de início.", 
-                    "Erro de Validação", 
-                    JOptionPane.ERROR_MESSAGE);
-                return; // Interrompe o processo de salvar
-            }
-
-        } catch (ParseException e) {
-            JOptionPane.showMessageDialog(this, "Por favor, digite datas válidas no formato DD/MM/AAAA.", "Erro de Formato", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        // 3. Persistência
-        String titulo = txtProjeto.getText();
-        String coordenador = cbCoordenador.getSelectedItem().toString();
+        String titulo = txtProjeto.getText().trim();
+        String dataInicio = txtDataInicio.getText().trim();
+        String dataTermino = txtDataTermino.getText().trim();
+        String coordenadorSelecionado = cbCoordenador.getSelectedItem().toString();
         
-        //sucesso
-        JOptionPane.showMessageDialog(this, 
-            "Projeto '" + titulo + "' sob coordenação de " + coordenador + " salvo com sucesso no banco de dados!", 
-            "Sucesso", 
-            JOptionPane.INFORMATION_MESSAGE);
+        //Verficações
+        
+        if(titulo.isEmpty() || coordenadorSelecionado.startsWith("Selecione")){
+            javax.swing.JOptionPane.showMessageDialog(this, "Preecha corretamente o Título do Projeto e selecione um coordenador válido.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        //Pega apenas o CPF do texto do ComboBox
+        
+        String cpfCoordenador = coordenadorSelecionado.split(" - ")[0];
+        
+        // Coerencia temporal.
+        java.sql.Date sqlDataInicio = null;
+        java.sql.Date sqlDataTermino = null;
+    
+        try {
+            java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+            sdf.setLenient(false); // Impede datas inválidas
+        
+            java.util.Date dataIni = sdf.parse(dataInicio);
+            java.util.Date dataFim = sdf.parse(dataTermino);
+        
+            if (dataFim.before(dataIni)) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Validação RN03: A data de término não pode ser anterior à data de início.", "Erro nas Datas", javax.swing.JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        
+            // Converte para o formato que o MySQL aceita
+            sqlDataInicio = new java.sql.Date(dataIni.getTime());
+            sqlDataTermino = new java.sql.Date(dataFim.getTime());
+        
+        } catch (java.text.ParseException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Digite as datas no formato correto: DD/MM/AAAA.", "Erro de Formato", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        // Grava no banco de dados
+        
+        java.sql.Connection con = ConexaoBD.conectar();
+        if(con == null) return;
+        
+        try{
+            String sql = "INSERT INTO PROJETO(titulo, descricao, dataInicio, dataConclusao, situacaoProjeto, cpfCoordenador) VALUES (?, ?, ?, ?, ?, ?)";
+            java.sql.PreparedStatement stmt = con.prepareStatement(sql);
             
-        // Limpar os campos após salvar
-        txtProjeto.setText("");
-        txtDescricao.setText("");
-        txtDataInicio.setValue(null);
-        txtDataTermino.setValue(null);
-        cbCoordenador.setSelectedIndex(0);        // TODO add your handling code here:
+            stmt.setString(1, titulo);
+            stmt.setString(2, txtDescricao.getText().trim());
+            stmt.setDate(3, sqlDataInicio);
+            stmt.setDate(4, sqlDataTermino);
+            String situacao = cbSituacao.getSelectedItem().toString().substring(0, 1);
+            stmt.setString(5, situacao);
+            stmt.setString(6, cpfCoordenador);
+            
+            stmt.execute();
+            
+            javax.swing.JOptionPane.showMessageDialog(this, "Projeto cadastrado com sucesso!", "Sucesso", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            
+            //Limpa os campos
+            txtProjeto.setText("");
+            txtDescricao.setText("");
+            txtDataInicio.setText("");
+            txtDataTermino.setText("");
+            cbSituacao.setSelectedIndex(0);
+            cbCoordenador.setSelectedIndex(0);
+            
+            stmt.close();
+            con.close();
+            
+        }catch (java.sql.SQLException e){
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao gravar projeto:\n" + e.getMessage(), "Erro", javax.swing. JOptionPane.ERROR_MESSAGE);
+            
+        }
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void btProjetosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btProjetosActionPerformed
@@ -684,7 +747,7 @@ public class Tela_Cadastro_Projetos extends javax.swing.JFrame {
     private javax.swing.JButton btProjetos;
     private javax.swing.JButton btRelatorio;
     private javax.swing.JComboBox<String> cbCoordenador;
-    private javax.swing.JComboBox<String> cbSituação;
+    private javax.swing.JComboBox<String> cbSituacao;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;

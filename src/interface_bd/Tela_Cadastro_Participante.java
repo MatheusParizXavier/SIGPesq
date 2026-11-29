@@ -428,8 +428,69 @@ public class Tela_Cadastro_Participante extends javax.swing.JFrame {
     }//GEN-LAST:event_txtCPFActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        //Abre a ligação ConezãoBD
-        java.sql.Connection con = ConexaoBD.conectar();
+       // Captura os dados da tela
+       String cpf = txtCPF.getText().replaceAll("[^0-9]", ""); // Remove pontos e traços.
+       String nome = txtNome.getText().trim();
+       String email = txtEmail.getText().trim();
+       String tipoSelecionado = CbTipo.getSelectedItem().toString();
+       
+       //Validações
+       if (cpf.length() != 11){
+           javax.swing.JOptionPane.showMessageDialog(this, "Validação RN04: O Cpf deve conter exatamente 11 dígitos numéricos.", "Erro", javax.swing.JOptionPane.WARNING_MESSAGE);
+           return;
+       }
+       
+       if(!email.toLowerCase().endsWith("@ufes.br")){
+           javax.swing.JOptionPane.showMessageDialog(this, "Validação RF03: O e-mail deve ser institucional @ufes.br.", "Erro", javax.swing.JOptionPane.WARNING_MESSAGE);
+           return;
+       }
+       
+       if(nome.isEmpty()){
+           javax.swing.JOptionPane.showMessageDialog(this, "O nome do participante invalido", "Erro", javax.swing.JOptionPane.WARNING_MESSAGE);
+           return;
+       }
+       
+       //Gravação do tipo
+       String tipo = "D"; // Docente
+       if(tipoSelecionado.equals("Discente")){
+           tipo = "A";
+       }else if(tipoSelecionado.equals("Técnico") || tipoSelecionado.equals("Técnico-Adminitrativo")){
+           tipo = "T";
+       }
+       
+       //Ligação com o banco e inserção
+       java.sql.Connection con = ConexaoBD.conectar();
+       if(con == null) return; // caso de merda.
+       
+       try{
+           String sql = "INSERT INTO PARTICIPANTES (cpf, nome, email_institucional, tipo) VALUES (?, ?, ?, ?)";
+           java.sql.PreparedStatement stmt = con.prepareStatement(sql);
+           
+           stmt.setString(1, cpf);
+           stmt.setString(2, nome);
+           stmt.setString(3, email);
+           stmt.setString(4, tipo);
+           
+           stmt.execute();
+           
+           javax.swing.JOptionPane.showMessageDialog(this, "Participante cadastrado com sucesso no SIGPesq", "Sucesso", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+           
+           //LIMPA
+           txtCPF.setText("");
+           txtNome.setText("");
+           txtEmail.setText("");
+           CbTipo.setSelectedIndex(0);
+           
+           stmt.close();
+           con.close();
+       
+       }catch(java.sql.SQLException e){
+           if(e.getErrorCode() == 1062){ //Erro do MySQL para duplicidade
+               javax.swing.JOptionPane.showMessageDialog(this, "CPF ou E-mail já possuem no sistema.", "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
+           }else{
+               javax.swing.JOptionPane.showMessageDialog(this, "Erro ao gravar:\n" + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);               
+           }
+       }
     }//GEN-LAST:event_jButton1ActionPerformed
     
     /**
