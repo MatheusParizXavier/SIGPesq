@@ -483,6 +483,15 @@ public class Tela_Cadastro_Participante extends javax.swing.JFrame {
            
            stmt.close();
            con.close();
+           
+           // 1. Cria uma instância da nova tela que você quer abrir
+            Tela_Gerencia_Participante telaParticipante = new Tela_Gerencia_Participante();
+
+            // 2. Faz a nova tela aparecer na frente do usuário
+            telaParticipante.setVisible(true);
+
+            // 3.Fecha a tela atual para não acumular várias janelas abertas
+            this.dispose();
        
        }catch(java.sql.SQLException e){
            if(e.getErrorCode() == 1062){ //Erro do MySQL para duplicidade

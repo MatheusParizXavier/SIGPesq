@@ -37,7 +37,11 @@ public class Tela_Gerencia_Participante extends javax.swing.JFrame {
             while(rs.next()){
                 String tipoBanco = rs.getString("tipo");
                 String tipoCompleto = "Docente";
-                if(tipoBanco.equals("A")) tipoCompleto = "Técnico";
+                if(tipoBanco.equals("A")){
+                    tipoCompleto = "Discente";
+                }else if(tipoBanco.equals("T")){
+                    tipoCompleto = "Técnico";
+                }
                 
                 modelo.addRow(new Object[]{rs.getString("cpf"), rs.getString("nome"), rs.getString("email_institucional"), tipoCompleto});
             }
@@ -811,6 +815,11 @@ public class Tela_Gerencia_Participante extends javax.swing.JFrame {
         });
 
         btBuscar.setText("Buscar");
+        btBuscar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btBuscarActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -1027,7 +1036,37 @@ public class Tela_Gerencia_Participante extends javax.swing.JFrame {
     }//GEN-LAST:event_btNovoActionPerformed
 
     private void btExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btExcluirActionPerformed
-        // TODO add your handling code here:
+        //Olha qual linha deseja ser alterada
+        int linhaSelecionada = TbParticipante.getSelectedRow();
+        if(linhaSelecionada == -1){
+            javax.swing.JOptionPane.showMessageDialog(this, "Selecione um participante na tablea para excluir", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        //Pega o cpf da coluna 0
+        String cpf = TbParticipante.getValueAt(linhaSelecionada, 0).toString();
+        String nome = TbParticipante.getValueAt(linhaSelecionada, 1).toString();
+        
+        //Pede confirmação
+        int confirmacao = javax.swing.JOptionPane.showConfirmDialog(this, "Tem certeza que deseja excluir" + nome + "?", "Confirmação", javax.swing.JOptionPane.YES_NO_OPTION);
+        
+        if(confirmacao == 0){ // 0 = SIM
+            java.sql.Connection con = ConexaoBD.conectar();
+            if(con == null)return;
+            try{
+                String sql = "DELETE FROM PARTICIPANTES WHERE cpf = ?";
+                java.sql.PreparedStatement stmt = con.prepareStatement(sql);
+                stmt.setString(1, cpf);
+                stmt.execute();
+                stmt.close();
+                con.close();
+                
+                javax.swing.JOptionPane.showMessageDialog(this, "Excluido com sucesso!");
+                carregarTabela(""); // Atualiza a tabela na hora
+            }catch(Exception e){
+                javax.swing.JOptionPane.showMessageDialog(this, "Erro ao excluir está vinculado a um projeto:\n" + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }//GEN-LAST:event_btExcluirActionPerformed
 
     private void btProjetos1MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btProjetos1MouseEntered
@@ -1181,15 +1220,56 @@ public class Tela_Gerencia_Participante extends javax.swing.JFrame {
     }//GEN-LAST:event_txtBuscarFocusLost
 
     private void btEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btEditarActionPerformed
-        // 1. Instancia uma nova tela
-        Tela_Cadastro_Participante telaCParticipante = new Tela_Cadastro_Participante();
-
-        // 2. Faz a nova tela aparecer na frente do usuário
-        telaCParticipante.setVisible(true);
-
-        // 3.Fecha a tela atual para não acumular várias janelas abertas
-        this.dispose();
+        //Olha qual linha deseja ser alterada
+        int linhaSelecionada = TbParticipante.getSelectedRow();
+        if(linhaSelecionada == -1){
+            javax.swing.JOptionPane.showMessageDialog(this, "Selecione um participante na tablea para editar", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        //Pega os dados atuais da tabela
+        String cpf = TbParticipante.getValueAt(linhaSelecionada, 0).toString();
+        String nomeAtual = TbParticipante.getValueAt(linhaSelecionada, 1).toString();
+        String emailAtual = TbParticipante.getValueAt(linhaSelecionada, 2).toString();
+        
+        //Abre uma segunda janela
+        String novoNome = javax.swing.JOptionPane.showInputDialog(this, "Novo Nome:", nomeAtual);
+        if(novoNome == null || novoNome.trim().isEmpty()) return; //garante que nao deixara mudar caso fique o campo nome vazio.
+        
+        String novoEmail = javax.swing.JOptionPane.showInputDialog(this, "Novo Email (@ufes.br):", emailAtual);
+        if(novoEmail == null || !novoEmail.toLowerCase().endsWith("@ufes.br")){
+            javax.swing.JOptionPane.showMessageDialog(this, "Edição Cancelada: E-mail invalido");
+            return;
+        }
+        
+        //Faz o update do banco de dados.
+        java.sql.Connection con = ConexaoBD.conectar();
+        if(con == null) return;
+        try{
+            String sql = "UPDATE PARTICIPANTES SET nome = ?, email_institucional = ? WHERE cpf = ?";
+            java.sql.PreparedStatement stmt = con.prepareStatement(sql);
+            stmt.setString(1, novoNome);
+            stmt.setString(2, novoEmail);
+            stmt.setString(3, cpf);
+            
+            stmt.execute();
+            stmt.close();
+            con.close();
+            
+            javax.swing.JOptionPane.showMessageDialog(this, "Participante atualizado!");
+            carregarTabela("");//Carrega a tabela com novos dados
+            
+        }catch(Exception e){
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao editar:\n" + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btEditarActionPerformed
+
+    private void btBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btBuscarActionPerformed
+        // Pega o nome digitado e busca
+        String nomePesquisado = txtBuscar.getText().trim();
+        
+        carregarTabela(nomePesquisado);
+    }//GEN-LAST:event_btBuscarActionPerformed
 
     /**
      * @param args the command line arguments

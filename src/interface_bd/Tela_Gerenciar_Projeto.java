@@ -16,6 +16,14 @@ public class Tela_Gerenciar_Projeto extends javax.swing.JFrame {
     public Tela_Gerenciar_Projeto() {
         initComponents();
     }
+    
+    private void carregarEquipe(int codigoproj){
+        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tbEquipe.getModel();
+        modelo.setNumRows(0);
+        
+        java.sql.Connection con = interface_bd.ConexaoBD.conectar();
+        if(con == null) return;
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -50,7 +58,7 @@ public class Tela_Gerenciar_Projeto extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jSeparator1 = new javax.swing.JSeparator();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tbEquipe = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -229,6 +237,11 @@ public class Tela_Gerenciar_Projeto extends javax.swing.JFrame {
         txtDtSaida.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.DateFormatter(java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT))));
 
         btVincular.setText("Vincular");
+        btVincular.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btVincularActionPerformed(evt);
+            }
+        });
 
         btRemover.setText("Remover");
 
@@ -299,8 +312,8 @@ public class Tela_Gerenciar_Projeto extends javax.swing.JFrame {
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jLabel2.setText("Gerenciar Equipe do Projeto");
 
-        jTable1.setBackground(new java.awt.Color(248, 248, 248));
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tbEquipe.setBackground(new java.awt.Color(248, 248, 248));
+        tbEquipe.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null},
                 {null, null, null},
@@ -311,7 +324,7 @@ public class Tela_Gerenciar_Projeto extends javax.swing.JFrame {
                 "Nome", "Ingresso", "Saída"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tbEquipe);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -453,6 +466,75 @@ public class Tela_Gerenciar_Projeto extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_CBProjetoActionPerformed
 
+    private void btVincularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btVincularActionPerformed
+        String infproj = CBProjeto.getSelectedItem().toString();
+        String infpart = CBParticipante.getSelectedItem().toString();
+        String funcao = CBFunção.getSelectedItem().toString();
+        String dataEntrada = txtDtIngresso.getText().trim();
+        String dataSaida = txtDtSaida.getText().trim();
+        
+        if(infproj.startsWith("Selecione") || infpart.startsWith("Selecione") || dataEntrada.isEmpty()){
+            javax.swing.JOptionPane.showMessageDialog(this, "Preencha o projeto, participante e data de ingresso");
+            return;
+        }
+        
+        java.sql.Date sqlDtEntrada = null;
+        java.sql.Date sqlDtSaida = null;
+        
+        int idProjeto = Integer.parseInt(infproj.split(" - ")[0]);
+        String cpfPart = infpart.split(" - ")[0];
+        
+        try{
+            java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+            sdf.setLenient(false);
+            
+            sqlDtEntrada = new java.sql.Date(sdf.parse(dataEntrada).getTime());
+            
+            //Converte a data de saída se o campo não estiver vazaio
+            if(!dataSaida.isEmpty()){
+                sqlDtSaida = new java.sql.Date(sdf.parse(dataSaida).getTime());
+                if(sqlDtSaida.before(sqlDtEntrada)){
+                    javax.swing.JOptionPane.showMessageDialog(this, "A data de saida não pode ser anterior à entrada");
+                    return;
+                }
+            }
+            
+        }catch(Exception e){
+            javax.swing.JOptionPane.showMessageDialog(this, "Datas invalidas. use o formato DD/MM/AAAA");
+            return;
+        }
+        
+        java.sql.Connection con = interface_bd.ConexaoBD.conectar();
+        if(con == null) return;
+        
+        try{
+            String sql = "INSERT INTO UNIAO_PARTICIPANTE (codigoProjeto, cpfParticipante, funcao, dataEntrada, dataSaida) VALUES (?, ?, ?, ?, ?)";
+            java.sql.PreparedStatement stmt = con.prepareStatement(sql);
+            
+            stmt.setInt(1, idProjeto);
+            stmt.setString(2, cpfPart);
+            stmt.setString(3, funcao);
+            stmt.setDate(4, sqlDtEntrada);
+            stmt.setDate(4, sqlDtSaida); //se for null, o JDBC envia null automaticamente
+            
+            stmt.execute();
+            javax.swing.JOptionPane.showMessageDialog(this, "Participante vinculado!");
+            
+            //Limpa os campos
+            txtDtIngresso.setText("");
+            txtDtSaida.setText("");
+            
+            stmt.close();
+            con.close();
+            
+            //atualiza a tabela
+           carregarEquipe(idProjeto);
+           
+        }catch(java.sql.SQLException e){
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao vincular, participante já pode estar nesse projeto:\n" + e.getMessage());
+        }
+    }//GEN-LAST:event_btVincularActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -511,7 +593,7 @@ public class Tela_Gerenciar_Projeto extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tbEquipe;
     private javax.swing.JFormattedTextField txtDtIngresso;
     private javax.swing.JFormattedTextField txtDtSaida;
     // End of variables declaration//GEN-END:variables
