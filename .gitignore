@@ -13,3 +13,4 @@ nbproject/private/
 *.jar
 *.war
 *.ear
+!mysql-connector-j-26.10.0.jar
