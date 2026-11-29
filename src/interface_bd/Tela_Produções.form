@@ -87,6 +87,8 @@
                   </Group>
                   <Group type="102" alignment="1" attributes="0">
                       <EmptySpace max="32767" attributes="0"/>
+                      <Component id="btListarProducoes" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="btSalvarProdução" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="33" max="-2" attributes="0"/>
                   </Group>
@@ -112,7 +114,10 @@
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Component id="jPanel3" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Component id="btSalvarProdução" min="-2" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="btSalvarProdução" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btListarProducoes" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
                       <EmptySpace min="-2" pref="42" max="-2" attributes="0"/>
                   </Group>
                   <Component id="jPanel30" min="-2" max="-2" attributes="0"/>
@@ -332,10 +337,11 @@
                       <Component id="jLabel6" min="-2" pref="61" max="-2" attributes="0"/>
                       <Component id="jLabel7" min="-2" max="-2" attributes="0"/>
                       <Group type="102" alignment="0" attributes="0">
-                          <Component id="CbAutor" min="-2" pref="278" max="-2" attributes="0"/>
+                          <Component id="CbProjeto" min="-2" pref="278" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="btAdAutor" min="-2" max="-2" attributes="0"/>
+                          <Component id="btBuscarProjetos" min="-2" max="-2" attributes="0"/>
                       </Group>
+                      <Component id="btAdAutor" alignment="0" min="-2" max="-2" attributes="0"/>
                       <Component id="jScrollPane2" alignment="0" min="-2" pref="509" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace pref="21" max="32767" attributes="0"/>
@@ -351,9 +357,11 @@
                   <Component id="jLabel7" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="CbAutor" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="btAdAutor" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="CbProjeto" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="btBuscarProjetos" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
+                  <EmptySpace max="-2" attributes="0"/>
+                  <Component id="btAdAutor" min="-2" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Component id="jScrollPane2" min="-2" pref="116" max="-2" attributes="0"/>
                   <EmptySpace pref="27" max="32767" attributes="0"/>
@@ -372,10 +380,10 @@
         </Component>
         <Component class="javax.swing.JLabel" name="jLabel7">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Selecione o autor: *"/>
+            <Property name="text" type="java.lang.String" value="Selecione o projeto: *"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JComboBox" name="CbAutor">
+        <Component class="javax.swing.JComboBox" name="CbProjeto">
           <Properties>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
               <StringArray count="0"/>
@@ -385,9 +393,14 @@
             <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
           </AuxValues>
         </Component>
+        <Component class="javax.swing.JButton" name="btBuscarProjetos">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Buscar projetos"/>
+          </Properties>
+        </Component>
         <Component class="javax.swing.JButton" name="btAdAutor">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Adicionar"/>
+            <Property name="text" type="java.lang.String" value="Adicionar participantes"/>
           </Properties>
         </Component>
         <Container class="javax.swing.JScrollPane" name="jScrollPane2">
@@ -493,7 +506,7 @@
         </Component>
         <Component class="javax.swing.JLabel" name="jLabel4">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Ano de Publica&#xe7;&#xe3;o: *"/>
+            <Property name="text" type="java.lang.String" value="Data de Publica&#xe7;&#xe3;o: *"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JFormattedTextField" name="txtAnoPubli">
@@ -531,6 +544,11 @@
     <Component class="javax.swing.JButton" name="btSalvarProdu&#xe7;&#xe3;o">
       <Properties>
         <Property name="text" type="java.lang.String" value="Salvar"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="btListarProducoes">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Listar produ&#xe7;&#xf5;es"/>
       </Properties>
     </Component>
   </SubComponents>

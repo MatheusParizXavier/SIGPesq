@@ -17,7 +17,7 @@ public class ConexaoBD {
         Connection con = null;
         try{
             //acessar o nosso banco de dados SIGPesq no computador
-            String url = "jdbc:mysql://localhost:3306/SIGPesq?useTimezone=true&serverTimezone=UTC";
+            String url = "jdbc:mysql://26.209.211.156:3306/SIGPesq?useTimezone=true&serverTimezone=UTC";
             String user = "app";
             String password = "admin";
             
