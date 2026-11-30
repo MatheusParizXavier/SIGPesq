@@ -1,0 +1,2 @@
+USE sigpesq;
+DESCRIBE projeto;

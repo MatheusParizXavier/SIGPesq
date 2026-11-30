@@ -1,9 +1,24 @@
 package interface_bd;
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.sql.Connection;
+import java.sql.DatabaseMetaData;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  *
@@ -11,11 +26,117 @@ package interface_bd;
  */
 public class Tela_Relatorio extends javax.swing.JFrame {
 
+    private boolean carregandoProjetos = false;
+    private Integer codigoProjetoSelecionado = null;
+
     /**
      * Creates new form Tela_Relatorio
      */
     public Tela_Relatorio() {
         initComponents();
+        carregarProjetosNoCombo();
+        CbProjeto.addActionListener(this::CbProjetoActionPerformed);
+    }
+
+    private Connection conectarBanco() throws SQLException {
+        // Ajuste URL, usuário e senha conforme o seu ambiente MySQL
+        return DriverManager.getConnection(
+            "jdbc:mysql://localhost:3306/sigpesq?useSSL=false&serverTimezone=UTC",
+            "root",
+            "admin"
+        );
+    }
+
+    private Set<String> obterColunasTabela(Connection conn, String tabela) throws SQLException {
+        Set<String> colunas = new HashSet<>();
+        DatabaseMetaData meta = conn.getMetaData();
+        try (ResultSet rs = meta.getColumns(conn.getCatalog(), null, tabela, null)) {
+            while (rs.next()) {
+                colunas.add(rs.getString("COLUMN_NAME").toLowerCase());
+            }
+        }
+        return colunas;
+    }
+
+    private String escolherColuna(Set<String> disponiveis, String... candidatos) {
+        for (String c : candidatos) {
+            if (disponiveis.contains(c.toLowerCase())) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    private void carregarProjetosNoCombo() {
+        carregandoProjetos = true;
+        try {
+            CbProjeto.removeAllItems();
+            CbProjeto.addItem("Selecione...");
+
+            try (Connection conn = conectarBanco()) {
+                Set<String> cols = obterColunasTabela(conn, "projeto");
+                String colCodigo = escolherColuna(cols, "codigoProjeto", "codigo_projeto", "id_projeto", "id");
+                String colTitulo = escolherColuna(cols, "titulo", "nome", "descricao");
+
+                if (colCodigo == null) {
+                    throw new SQLException("Não foi encontrada coluna de código/chave na tabela 'projeto'.");
+                }
+
+                String projecao = colTitulo != null ? colCodigo + ", " + colTitulo : colCodigo;
+                String sql = "SELECT " + projecao + " FROM projeto ORDER BY " + colCodigo + " DESC";
+
+                try (PreparedStatement stmt = conn.prepareStatement(sql);
+                     ResultSet rs = stmt.executeQuery()) {
+
+                    while (rs.next()) {
+                        String cod = String.valueOf(rs.getObject(colCodigo));
+                        String tit = colTitulo != null ? String.valueOf(rs.getObject(colTitulo)) : "";
+                        String item = tit.isBlank() ? cod : cod + " - " + tit;
+                        CbProjeto.addItem(item);
+                    }
+                }
+            }
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Erro ao carregar projetos: " + ex.getMessage(),
+                "Erro de Banco",
+                JOptionPane.ERROR_MESSAGE
+            );
+        } finally {
+            carregandoProjetos = false;
+        }
+    }
+
+    private void CbProjetoActionPerformed(java.awt.event.ActionEvent evt) {
+        if (carregandoProjetos) {
+            return;
+        }
+
+        Object selecionado = CbProjeto.getSelectedItem();
+        if (selecionado == null) {
+            this.codigoProjetoSelecionado = null;
+            return;
+        }
+
+        String texto = selecionado.toString().trim();
+        if (texto.isEmpty() || texto.equalsIgnoreCase("Selecione...")) {
+            this.codigoProjetoSelecionado = null;
+            return;
+        }
+
+        try {
+            String codigoParte = texto.split(" - ", 2)[0].trim();
+            this.codigoProjetoSelecionado = Integer.parseInt(codigoParte);
+        } catch (NumberFormatException ex) {
+            this.codigoProjetoSelecionado = null;
+            JOptionPane.showMessageDialog(
+                this,
+                "Não foi possível identificar o código do projeto selecionado.",
+                "Aviso",
+                JOptionPane.WARNING_MESSAGE
+            );
+        }
     }
 
     /**
@@ -24,7 +145,7 @@ public class Tela_Relatorio extends javax.swing.JFrame {
      * regenerated by the Form Editor.
      */
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">                          
     private void initComponents() {
 
         jSeparator1 = new javax.swing.JSeparator();
@@ -37,6 +158,9 @@ public class Tela_Relatorio extends javax.swing.JFrame {
         btFinanciamentos28 = new javax.swing.JButton();
         btProduções28 = new javax.swing.JButton();
         btRelatorio28 = new javax.swing.JButton();
+        CbProjeto = new javax.swing.JComboBox<>();
+        jButton1 = new javax.swing.JButton();
+        jTextField1 = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -190,13 +314,35 @@ public class Tela_Relatorio extends javax.swing.JFrame {
                 .addContainerGap(308, Short.MAX_VALUE))
         );
 
+        jButton1.setText("Gerar Relatorio");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+
+        jTextField1.setEditable(false);
+        jTextField1.setText("Escolha o Projeto para gerar o relatorio :");
+        jTextField1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField1ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel30, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 566, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(CbProjeto, javax.swing.GroupLayout.PREFERRED_SIZE, 278, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jButton1))
+                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 141, Short.MAX_VALUE))
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(layout.createSequentialGroup()
                     .addGap(278, 278, 278)
@@ -210,6 +356,14 @@ public class Tela_Relatorio extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel30, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 12, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(71, 71, 71)
+                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(CbProjeto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton1))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(layout.createSequentialGroup()
                     .addGap(23, 23, 23)
@@ -220,112 +374,481 @@ public class Tela_Relatorio extends javax.swing.JFrame {
         );
 
         pack();
-    }// </editor-fold>//GEN-END:initComponents
+    }// </editor-fold>                        
 
-    private void btProjetos28MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btProjetos28MouseEntered
+    private void btProjetos28MouseEntered(java.awt.event.MouseEvent evt) {                                          
         btProjetos28.setBackground(new java.awt.Color(60,28,120));
-    }//GEN-LAST:event_btProjetos28MouseEntered
+    }                                         
 
-    private void btProjetos28MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btProjetos28MouseExited
+    private void btProjetos28MouseExited(java.awt.event.MouseEvent evt) {                                         
         btProjetos28.setBackground(new java.awt.Color(55,18,140));
-    }//GEN-LAST:event_btProjetos28MouseExited
+    }                                        
 
-    private void btProjetos28ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btProjetos28ActionPerformed
-        // 1. Cria uma instância da nova tela que você quer abrir
+    private void btProjetos28ActionPerformed(java.awt.event.ActionEvent evt) {                                             
         Tela_Cadastro_Projetos telaProjetos = new Tela_Cadastro_Projetos();
-
-        // 2. Faz a nova tela aparecer na frente do usuário
         telaProjetos.setVisible(true);
-
-        // 3.Fecha a tela atual para não acumular várias janelas abertas
         this.dispose();
-    }//GEN-LAST:event_btProjetos28ActionPerformed
+    }                                            
 
-    private void btParticipantes28MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btParticipantes28MouseEntered
+    private void btParticipantes28MouseEntered(java.awt.event.MouseEvent evt) {                                               
         btParticipantes28.setBackground(new java.awt.Color(60,28,120));
-    }//GEN-LAST:event_btParticipantes28MouseEntered
+    }                                              
 
-    private void btParticipantes28MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btParticipantes28MouseExited
+    private void btParticipantes28MouseExited(java.awt.event.MouseEvent evt) {                                              
         btParticipantes28.setBackground(new java.awt.Color(55,18,140));
-    }//GEN-LAST:event_btParticipantes28MouseExited
+    }                                             
 
-    private void btParticipantes28ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btParticipantes28ActionPerformed
-        // 1. Cria uma instância da nova tela que você quer abrir
+    private void btParticipantes28ActionPerformed(java.awt.event.ActionEvent evt) {                                                  
         Tela_Gerencia_Participante telaParticipante = new Tela_Gerencia_Participante();
-
-        // 2. Faz a nova tela aparecer na frente do usuário
         telaParticipante.setVisible(true);
-
-        // 3.Fecha a tela atual para não acumular várias janelas abertas
         this.dispose();
-    }//GEN-LAST:event_btParticipantes28ActionPerformed
+    }                                                 
 
-    private void btFinanciamentos28MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btFinanciamentos28MouseEntered
+    private void btFinanciamentos28MouseEntered(java.awt.event.MouseEvent evt) {                                                
         btFinanciamentos28.setBackground(new java.awt.Color(60,28,120));
-    }//GEN-LAST:event_btFinanciamentos28MouseEntered
+    }                                               
 
-    private void btFinanciamentos28MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btFinanciamentos28MouseExited
+    private void btFinanciamentos28MouseExited(java.awt.event.MouseEvent evt) {                                               
         btFinanciamentos28.setBackground(new java.awt.Color(55,18,140));
-    }//GEN-LAST:event_btFinanciamentos28MouseExited
+    }                                              
 
-    private void btFinanciamentos28ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btFinanciamentos28ActionPerformed
-        // 1. Cria uma instância da nova tela que você quer abrir
+    private void btFinanciamentos28ActionPerformed(java.awt.event.ActionEvent evt) {                                                   
         Tela_Financiamento telaFinanciamento = new Tela_Financiamento();
-
-        // 2. Faz a nova tela aparecer na frente do usuário
         telaFinanciamento.setVisible(true);
-
-        // 3.Fecha a tela atual para não acumular várias janelas abertas
         this.dispose();
-    }//GEN-LAST:event_btFinanciamentos28ActionPerformed
+    }                                                  
 
-    private void btProduções28MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btProduções28MouseEntered
+    private void btProduções28MouseEntered(java.awt.event.MouseEvent evt) {                                           
         btProduções28.setBackground(new java.awt.Color(60,28,120));
-    }//GEN-LAST:event_btProduções28MouseEntered
+    }                                          
 
-    private void btProduções28MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btProduções28MouseExited
+    private void btProduções28MouseExited(java.awt.event.MouseEvent evt) {                                          
         btProduções28.setBackground(new java.awt.Color(55,18,140));
-    }//GEN-LAST:event_btProduções28MouseExited
+    }                                         
 
-    private void btProduções28ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btProduções28ActionPerformed
-        // 1. Cria uma instância da nova tela que você quer abrir
+    private void btProduções28ActionPerformed(java.awt.event.ActionEvent evt) {                                              
         Tela_Produções telaProduções = new Tela_Produções();
-
-        // 2. Faz a nova tela aparecer na frente do usuário
         telaProduções.setVisible(true);
-
-        // 3.Fecha a tela atual para não acumular várias janelas abertas
         this.dispose();
-    }//GEN-LAST:event_btProduções28ActionPerformed
+    }                                             
 
-    private void btRelatorio28MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btRelatorio28MouseEntered
+    private void btRelatorio28MouseEntered(java.awt.event.MouseEvent evt) {                                           
         btRelatorio28.setBackground(new java.awt.Color(60,28,120));
-    }//GEN-LAST:event_btRelatorio28MouseEntered
+    }                                          
 
-    private void btRelatorio28MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btRelatorio28MouseExited
+    private void btRelatorio28MouseExited(java.awt.event.MouseEvent evt) {                                          
         btRelatorio28.setBackground(new java.awt.Color(55,18,140));
-    }//GEN-LAST:event_btRelatorio28MouseExited
+    }                                         
 
-    private void btRelatorio28ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btRelatorio28ActionPerformed
-        // 1. Cria uma instância da nova tela que você quer abrir
+    private void btRelatorio28ActionPerformed(java.awt.event.ActionEvent evt) {                                              
         Tela_Relatorio telaRelatorio = new Tela_Relatorio();
-
-        // 2. Faz a nova tela aparecer na frente do usuário
         telaRelatorio.setVisible(true);
-
-        // 3.Fecha a tela atual para não acumular várias janelas abertas
         this.dispose();
-    }//GEN-LAST:event_btRelatorio28ActionPerformed
+    }                                             
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {                                         
+        if (this.codigoProjetoSelecionado == null) {
+            CbProjetoActionPerformed(evt);
+        }
+
+        if (this.codigoProjetoSelecionado == null) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Selecione um projeto antes de gerar o relatório.",
+                "Aviso",
+                JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        JFileChooser chooser = new JFileChooser();
+        chooser.setDialogTitle("Salvar Relatório do Projeto em PDF");
+        chooser.setSelectedFile(new File("relatorio_projeto_" + this.codigoProjetoSelecionado + ".pdf"));
+        chooser.setFileFilter(new FileNameExtensionFilter("Arquivos PDF (*.pdf)", "pdf"));
+
+        if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+
+        File arquivoDestino = chooser.getSelectedFile();
+        if (!arquivoDestino.getName().toLowerCase().endsWith(".pdf")) {
+            arquivoDestino = new File(arquivoDestino.getParentFile(), arquivoDestino.getName() + ".pdf");
+        }
+
+        try {
+            List<String> linhas = montarLinhasRelatorioProjeto(this.codigoProjetoSelecionado);
+            byte[] pdfBytes = gerarPdfSimples(linhas);
+
+            try (FileOutputStream fos = new FileOutputStream(arquivoDestino)) {
+                fos.write(pdfBytes);
+            }
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Relatório PDF gerado com sucesso em:\n" + arquivoDestino.getAbsolutePath()
+            );
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Erro ao consultar dados do projeto no banco: " + ex.getMessage(),
+                "Erro de Banco",
+                JOptionPane.ERROR_MESSAGE
+            );
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Erro ao salvar o arquivo PDF: " + ex.getMessage(),
+                "Erro de Arquivo",
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }                                        
+
+    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {                                            
+        // TODO add your handling code here:
+    }                                           
+
+    private List<String> montarLinhasRelatorioProjeto(int codigoProjeto) throws SQLException {
+        List<String> linhas = new ArrayList<>();
+        linhas.add("SIGPesq - RELATORIO DO PROJETO DE PESQUISA");
+        linhas.add("======================================================================");
+
+        try (Connection conn = conectarBanco()) {
+            // 1. Dados do projeto
+            Set<String> colsProj = obterColunasTabela(conn, "projeto");
+            String colCodProj = escolherColuna(colsProj, "codigoProjeto", "codigo_projeto", "id_projeto", "id");
+            String colTitulo = escolherColuna(colsProj, "titulo", "nome");
+            String colDesc = escolherColuna(colsProj, "descricao", "resumo");
+            String colIni = escolherColuna(colsProj, "dataInicio", "data_inicio");
+            String colFim = escolherColuna(colsProj, "dataConclusao", "data_termino", "data_fim");
+            String colSit = escolherColuna(colsProj, "situacaoProjeto", "situacao", "status");
+            String colCpfCoord = escolherColuna(colsProj, "cpfCoordenador", "cpf_coordenador", "id_coordenador_principal");
+
+            Set<String> colsPart = obterColunasTabela(conn, "participantes");
+            String colPartCpf = escolherColuna(colsPart, "cpf", "cpfParticipante", "cpf_participante", "id_participante", "id");
+            String colPartNome = escolherColuna(colsPart, "nome", "nomeParticipante", "nome_participante");
+
+            if (colCodProj == null) {
+                throw new SQLException("Coluna de código não encontrada na tabela 'projeto'.");
+            }
+
+            String sqlProjeto;
+            if (colCpfCoord != null && colPartCpf != null && colPartNome != null) {
+                sqlProjeto = "SELECT p.*, c." + colPartNome + " AS nome_coordenador "
+                        + "FROM projeto p "
+                        + "LEFT JOIN participantes c ON p." + colCpfCoord + " = c." + colPartCpf + " "
+                        + "WHERE p." + colCodProj + " = ?";
+            } else {
+                sqlProjeto = "SELECT * FROM projeto WHERE " + colCodProj + " = ?";
+            }
+
+            try (PreparedStatement stmt = conn.prepareStatement(sqlProjeto)) {
+                stmt.setInt(1, codigoProjeto);
+                try (ResultSet rs = stmt.executeQuery()) {
+                    if (!rs.next()) {
+                        throw new SQLException("Projeto código " + codigoProjeto + " não encontrado.");
+                    }
+                    linhas.add("Codigo do Projeto: " + rs.getObject(colCodProj));
+                    if (colTitulo != null) {
+                        linhas.add("Titulo: " + rs.getObject(colTitulo));
+                    }
+                    if (colCpfCoord != null) {
+                        Object cpfVal = rs.getObject(colCpfCoord);
+                        String coordStr = "CPF: " + cpfVal;
+                        if (colPartCpf != null && colPartNome != null) {
+                            String nomeCoord = rs.getString("nome_coordenador");
+                            if (nomeCoord != null && !nomeCoord.isBlank()) {
+                                coordStr = nomeCoord + " (" + coordStr + ")";
+                            }
+                        }
+                        linhas.add("Coordenador Principal: " + coordStr);
+                    }
+                    if (colIni != null || colFim != null) {
+                        String iniStr = colIni != null ? String.valueOf(rs.getObject(colIni)) : "-";
+                        String fimStr = colFim != null ? String.valueOf(rs.getObject(colFim)) : "-";
+                        linhas.add("Periodo: " + iniStr + " a " + fimStr);
+                    }
+                    if (colSit != null) {
+                        linhas.add("Situacao: " + rs.getObject(colSit));
+                    }
+                    if (colDesc != null) {
+                        Object descObj = rs.getObject(colDesc);
+                        if (descObj != null && !descObj.toString().isBlank()) {
+                            linhas.add("Descricao: " + descObj);
+                        }
+                    }
+                }
+            }
+
+            // 2. Participantes vinculados via uniao_participante
+            linhas.add("");
+            linhas.add("PARTICIPANTES VINCULADOS");
+            linhas.add("----------------------------------------------------------------------");
+            Set<String> colsUniao = obterColunasTabela(conn, "uniao_participante");
+            String colUniaoProj = escolherColuna(colsUniao, "codigoProjeto", "codigo_projeto", "id_projeto");
+            String colUniaoPart = escolherColuna(colsUniao, "cpfParticipante", "cpf_participante", "cpf", "id_participante", "id");
+            String colFuncao = escolherColuna(colsUniao, "funcao", "papel", "tipo_participacao");
+            String colEntrada = escolherColuna(colsUniao, "dataEntrada", "data_entrada", "data_inicio");
+            String colSaida = escolherColuna(colsUniao, "dataSaida", "data_saida", "data_fim");
+            String colTipoPart = escolherColuna(colsPart, "tipo", "categoria", "vinculo");
+
+            if (colUniaoProj != null && colUniaoPart != null && colPartCpf != null && colPartNome != null) {
+                String sqlPart = "SELECT pa." + colPartNome + " AS nome_part, "
+                        + (colTipoPart != null ? "pa." + colTipoPart + " AS tipo_part, " : "")
+                        + "u.* "
+                        + "FROM uniao_participante u "
+                        + "JOIN participantes pa ON u." + colUniaoPart + " = pa." + colPartCpf + " "
+                        + "WHERE u." + colUniaoProj + " = ?";
+                try (PreparedStatement stmt = conn.prepareStatement(sqlPart)) {
+                    stmt.setInt(1, codigoProjeto);
+                    try (ResultSet rs = stmt.executeQuery()) {
+                        boolean tem = false;
+                        while (rs.next()) {
+                            tem = true;
+                            StringBuilder sb = new StringBuilder("- ").append(rs.getString("nome_part"));
+                            if (colTipoPart != null && rs.getObject("tipo_part") != null) {
+                                sb.append(" (").append(rs.getObject("tipo_part")).append(")");
+                            }
+                            if (colFuncao != null && rs.getObject(colFuncao) != null) {
+                                sb.append(" | Funcao: ").append(rs.getObject(colFuncao));
+                            }
+                            if (colEntrada != null || colSaida != null) {
+                                String ent = colEntrada != null && rs.getObject(colEntrada) != null ? rs.getObject(colEntrada).toString() : "-";
+                                String sai = colSaida != null && rs.getObject(colSaida) != null ? rs.getObject(colSaida).toString() : "Atual";
+                                sb.append(" | ").append(ent).append(" a ").append(sai);
+                            }
+                            linhas.add(sb.toString());
+                        }
+                        if (!tem) {
+                            linhas.add("Nenhum participante vinculado.");
+                        }
+                    }
+                }
+            } else {
+                linhas.add("Vinculo de participantes nao mapeado automaticamente nas colunas de uniao_participante.");
+            }
+
+            // 3. Financiamentos e aportes (aporte + financiamento + agencia_financiadora)
+            linhas.add("");
+            linhas.add("FINANCIAMENTOS E APORTES");
+            linhas.add("----------------------------------------------------------------------");
+            Set<String> colsAporte = obterColunasTabela(conn, "aporte");
+            Set<String> colsFin = obterColunasTabela(conn, "financiamento");
+            Set<String> colsAg = obterColunasTabela(conn, "agencia_financiadora");
+
+            String colApProj = escolherColuna(colsAporte, "codigoProjeto", "codigo_projeto", "id_projeto");
+            String colApFin = escolherColuna(colsAporte, "codigoFinanciamento", "codigo_financiamento", "id_financiamento", "id");
+            String colApValor = escolherColuna(colsAporte, "valorAlocado", "valor_alocado", "valor");
+
+            String colFinId = escolherColuna(colsFin, "codigoFinanciamento", "codigo_financiamento", "id_financiamento", "id");
+            String colFinTipo = escolherColuna(colsFin, "tipoFomento", "tipo_fomento", "tipo");
+            String colFinAg = escolherColuna(colsFin, "codigoAgencia", "codigo_agencia", "id_agencia", "agencia");
+
+            String colAgId = escolherColuna(colsAg, "codigoAgencia", "codigo_agencia", "id_agencia", "id");
+            String colAgNome = escolherColuna(colsAg, "nome", "sigla", "agencia");
+
+            if (colApProj != null && colApFin != null && colFinId != null) {
+                StringBuilder sqlFin = new StringBuilder("SELECT a.*");
+                if (colFinTipo != null) sqlFin.append(", f.").append(colFinTipo).append(" AS tipo_fom");
+                if (colAgId != null && colAgNome != null && colFinAg != null) {
+                    sqlFin.append(", ag.").append(colAgNome).append(" AS nome_agencia");
+                }
+                sqlFin.append(" FROM aporte a JOIN financiamento f ON a.").append(colApFin).append(" = f.").append(colFinId);
+                if (colAgId != null && colAgNome != null && colFinAg != null) {
+                    sqlFin.append(" LEFT JOIN agencia_financiadora ag ON f.").append(colFinAg).append(" = ag.").append(colAgId);
+                }
+                sqlFin.append(" WHERE a.").append(colApProj).append(" = ?");
+
+                try (PreparedStatement stmt = conn.prepareStatement(sqlFin.toString())) {
+                    stmt.setInt(1, codigoProjeto);
+                    try (ResultSet rs = stmt.executeQuery()) {
+                        boolean tem = false;
+                        while (rs.next()) {
+                            tem = true;
+                            StringBuilder sb = new StringBuilder("- ");
+                            if (colAgId != null && colAgNome != null && colFinAg != null && rs.getString("nome_agencia") != null) {
+                                sb.append(rs.getString("nome_agencia"));
+                            } else {
+                                sb.append("Financiamento ").append(rs.getObject(colApFin));
+                            }
+                            if (colFinTipo != null && rs.getObject("tipo_fom") != null) {
+                                sb.append(" (").append(rs.getObject("tipo_fom")).append(")");
+                            }
+                            if (colApValor != null && rs.getObject(colApValor) != null) {
+                                sb.append(" | Valor: ").append(rs.getObject(colApValor));
+                            }
+                            linhas.add(sb.toString());
+                        }
+                        if (!tem) {
+                            linhas.add("Nenhum aporte/financiamento registrado.");
+                        }
+                    }
+                }
+            } else {
+                linhas.add("Nenhum aporte/financiamento encontrado para o projeto.");
+            }
+
+            // 4. Produções científicas (producao_cientifica)
+            linhas.add("");
+            linhas.add("PRODUCOES CIENTIFICAS");
+            linhas.add("----------------------------------------------------------------------");
+            Set<String> colsProd = obterColunasTabela(conn, "producao_cientifica");
+            String colProdProj = escolherColuna(colsProd, "codigoProjeto", "codigo_projeto", "id_projeto");
+            String colProdTit = escolherColuna(colsProd, "titulo", "nome");
+            String colProdTipo = escolherColuna(colsProd, "tipo", "tipoProducao", "tipo_producao");
+            String colProdAno = escolherColuna(colsProd, "anoPublicacao", "ano_publicacao", "ano");
+            String colProdMeio = escolherColuna(colsProd, "meioDivulgacao", "meio_divulgacao", "meio");
+
+            if (colProdProj != null) {
+                String sqlProd = "SELECT * FROM producao_cientifica WHERE " + colProdProj + " = ?";
+                try (PreparedStatement stmt = conn.prepareStatement(sqlProd)) {
+                    stmt.setInt(1, codigoProjeto);
+                    try (ResultSet rs = stmt.executeQuery()) {
+                        boolean tem = false;
+                        while (rs.next()) {
+                            tem = true;
+                            StringBuilder sb = new StringBuilder("- ");
+                            if (colProdAno != null && rs.getObject(colProdAno) != null) {
+                                sb.append("[").append(rs.getObject(colProdAno)).append("] ");
+                            }
+                            if (colProdTit != null && rs.getObject(colProdTit) != null) {
+                                sb.append(rs.getObject(colProdTit));
+                            } else {
+                                sb.append("Producao");
+                            }
+                            List<String> detalhes = new ArrayList<>();
+                            if (colProdTipo != null && rs.getObject(colProdTipo) != null) {
+                                detalhes.add(rs.getObject(colProdTipo).toString());
+                            }
+                            if (colProdMeio != null && rs.getObject(colProdMeio) != null) {
+                                detalhes.add(rs.getObject(colProdMeio).toString());
+                            }
+                            if (!detalhes.isEmpty()) {
+                                sb.append(" (").append(String.join(" - ", detalhes)).append(")");
+                            }
+                            linhas.add(sb.toString());
+                        }
+                        if (!tem) {
+                            linhas.add("Nenhuma producao cientifica registrada.");
+                        }
+                    }
+                }
+            } else {
+                linhas.add("Nenhuma producao cientifica registrada.");
+            }
+        }
+
+        return linhas;
+    }
+
+    private String sanitizarTextoPdf(String texto) {
+        if (texto == null) {
+            return "";
+        }
+        String semAcento = Normalizer.normalize(texto, Normalizer.Form.NFD)
+                .replaceAll("\\p{InCombiningDiacriticalMarks}+", "");
+        return semAcento
+                .replace("\\", "\\\\")
+                .replace("(", "\\(")
+                .replace(")", "\\)")
+                .replaceAll("[^\\x20-\\x7E]", " ");
+    }
+
+    private byte[] gerarPdfSimples(List<String> linhas) throws IOException {
+        int linhasPorPagina = 48;
+        List<List<String>> paginas = new ArrayList<>();
+        List<String> quebradas = new ArrayList<>();
+        int maxChars = 90;
+
+        for (String linha : linhas) {
+            String limpa = sanitizarTextoPdf(linha);
+            if (limpa.length() <= maxChars) {
+                quebradas.add(limpa);
+            } else {
+                int inicio = 0;
+                while (inicio < limpa.length()) {
+                    int fim = Math.min(inicio + maxChars, limpa.length());
+                    quebradas.add(limpa.substring(inicio, fim));
+                    inicio = fim;
+                }
+            }
+        }
+
+        for (int i = 0; i < quebradas.size(); i += linhasPorPagina) {
+            paginas.add(quebradas.subList(i, Math.min(i + linhasPorPagina, quebradas.size())));
+        }
+        if (paginas.isEmpty()) {
+            paginas.add(List.of("Relatorio vazio."));
+        }
+
+        int totalPaginas = paginas.size();
+        int totalObjetos = 3 + totalPaginas * 2;
+        int[] offsets = new int[totalObjetos + 1];
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        out.write("%PDF-1.4\n".getBytes(StandardCharsets.US_ASCII));
+
+        // Obj 1: Catalog
+        offsets[1] = out.size();
+        out.write("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n".getBytes(StandardCharsets.US_ASCII));
+
+        // Obj 2: Pages
+        StringBuilder kids = new StringBuilder();
+        for (int p = 0; p < totalPaginas; p++) {
+            int pageObjNum = 4 + p * 2;
+            kids.append(pageObjNum).append(" 0 R ");
+        }
+        offsets[2] = out.size();
+        out.write(("2 0 obj\n<< /Type /Pages /Kids [ " + kids + "]/Count " + totalPaginas + " >>\nendobj\n")
+                .getBytes(StandardCharsets.US_ASCII));
+
+        // Obj 3: Font
+        offsets[3] = out.size();
+        out.write("3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n"
+                .getBytes(StandardCharsets.US_ASCII));
+
+        for (int p = 0; p < totalPaginas; p++) {
+            int pageObjNum = 4 + p * 2;
+            int contentObjNum = 5 + p * 2;
+
+            StringBuilder streamBuilder = new StringBuilder();
+            streamBuilder.append("BT\n/F1 10 Tf\n40 760 Td\n14 TL\n");
+            for (String l : paginas.get(p)) {
+                streamBuilder.append("(").append(l).append(") Tj T*\n");
+            }
+            streamBuilder.append("ET\n");
+            byte[] contentBytes = streamBuilder.toString().getBytes(StandardCharsets.US_ASCII);
+
+            offsets[pageObjNum] = out.size();
+            String pageObj = pageObjNum + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] "
+                    + "/Resources << /Font << /F1 3 0 R >> >> /Contents " + contentObjNum + " 0 R >>\nendobj\n";
+            out.write(pageObj.getBytes(StandardCharsets.US_ASCII));
+
+            offsets[contentObjNum] = out.size();
+            String contentHeader = contentObjNum + " 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
+            out.write(contentHeader.getBytes(StandardCharsets.US_ASCII));
+            out.write(contentBytes);
+            out.write("endstream\nendobj\n".getBytes(StandardCharsets.US_ASCII));
+        }
+
+        int xrefOffset = out.size();
+        out.write(("xref\n0 " + (totalObjetos + 1) + "\n").getBytes(StandardCharsets.US_ASCII));
+        out.write("0000000000 65535 f \n".getBytes(StandardCharsets.US_ASCII));
+        for (int i = 1; i <= totalObjetos; i++) {
+            out.write(String.format("%010d 00000 n \n", offsets[i]).getBytes(StandardCharsets.US_ASCII));
+        }
+
+        String trailer = "trailer\n<< /Size " + (totalObjetos + 1) + " /Root 1 0 R >>\nstartxref\n"
+                + xrefOffset + "\n%%EOF\n";
+        out.write(trailer.getBytes(StandardCharsets.US_ASCII));
+
+        return out.toByteArray();
+    }
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -333,18 +856,10 @@ public class Tela_Relatorio extends javax.swing.JFrame {
                     break;
                 }
             }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(Tela_Relatorio.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(Tela_Relatorio.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(Tela_Relatorio.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | javax.swing.UnsupportedLookAndFeelException ex) {
             java.util.logging.Logger.getLogger(Tela_Relatorio.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
-        //</editor-fold>
 
-        /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new Tela_Relatorio().setVisible(true);
@@ -352,24 +867,19 @@ public class Tela_Relatorio extends javax.swing.JFrame {
         });
     }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btFinanciamentos1;
+    // Variables declaration - do not modify                     
+    private javax.swing.JComboBox<String> CbProjeto;
     private javax.swing.JButton btFinanciamentos28;
-    private javax.swing.JButton btParticipantes1;
     private javax.swing.JButton btParticipantes28;
-    private javax.swing.JButton btProduções1;
     private javax.swing.JButton btProduções28;
-    private javax.swing.JButton btProjetos1;
     private javax.swing.JButton btProjetos28;
-    private javax.swing.JButton btRelatorio1;
     private javax.swing.JButton btRelatorio28;
-    private javax.swing.JLabel jLabel16;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel64;
     private javax.swing.JLabel jLabel65;
-    private javax.swing.JLabel jLabel9;
-    private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel30;
     private javax.swing.JSeparator jSeparator1;
-    // End of variables declaration//GEN-END:variables
+    private javax.swing.JTextField jTextField1;
+    // End of variables declaration                   
 }
