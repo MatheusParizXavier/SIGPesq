@@ -39,7 +39,7 @@ public class Tela_Relatorio extends javax.swing.JFrame {
     }
 
     private Connection conectarBanco() throws SQLException {
-        // Ajuste URL, usuário e senha conforme o seu ambiente MySQL
+        
         return DriverManager.getConnection(
             "jdbc:mysql://localhost:3306/sigpesq?useSSL=false&serverTimezone=UTC",
             "root",

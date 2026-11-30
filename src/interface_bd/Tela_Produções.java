@@ -30,11 +30,10 @@ public class Tela_Produções extends javax.swing.JFrame {
         }
         txtAnoPubli.setFocusLostBehavior(javax.swing.JFormattedTextField.PERSIST);
 
-        limparAutores();      // remove as linhas vazias de exemplo da tabela
+        limparAutores();
         CbProjeto.removeAllItems();
         CbProjeto.addItem(PROJETO_INICIAL);
 
-        // Trocar de projeto invalida os autores já listados (eram do projeto anterior)
         CbProjeto.addActionListener(e -> limparAutores());
         btBuscarProjetos.addActionListener(e -> buscarProjetos());
         btAdAutor.addActionListener(e -> adicionarParticipantesDoProjeto());
@@ -42,11 +41,6 @@ public class Tela_Produções extends javax.swing.JFrame {
         btListarProducoes.addActionListener(e -> listarProducoes());
     }
 
-    // ------------------------------------------------------------------
-    // Projetos
-    // ------------------------------------------------------------------
-
-    /** Botão "Buscar projetos": consulta o banco e preenche o combo com "codigoProjeto - titulo". */
     private void buscarProjetos() {
         CbProjeto.removeAllItems();
         CbProjeto.addItem(PLACEHOLDER_PROJETO);
@@ -73,15 +67,11 @@ public class Tela_Produções extends javax.swing.JFrame {
         }
     }
 
-    /** Código do projeto selecionado no combo, ou -1 se nenhum foi escolhido. */
     private int codigoProjetoSelecionado() {
         if (CbProjeto.getSelectedIndex() <= 0 || CbProjeto.getSelectedItem() == null) return -1;
         return Integer.parseInt(CbProjeto.getSelectedItem().toString().split(" - ")[0].trim());
     }
 
-    // ------------------------------------------------------------------
-    // Autores (equipe do projeto)
-    // ------------------------------------------------------------------
 
     private javax.swing.table.DefaultTableModel modeloAutores() {
         return (javax.swing.table.DefaultTableModel) tbAutores.getModel();
@@ -100,7 +90,6 @@ public class Tela_Produções extends javax.swing.JFrame {
         return c.substring(0, 3) + "." + c.substring(3, 6) + "." + c.substring(6, 9) + "-" + c.substring(9);
     }
 
-    /** Botão "Adicionar participantes": lista na tabela os participantes vinculados ao projeto selecionado. */
     private void adicionarParticipantesDoProjeto() {
         int codigoProjeto = codigoProjetoSelecionado();
         if (codigoProjeto < 0) {
@@ -154,10 +143,6 @@ public class Tela_Produções extends javax.swing.JFrame {
         }
     }
 
-    // ------------------------------------------------------------------
-    // Salvar produção (tabela PRODUCAO_CIENTIFICA)
-    // ------------------------------------------------------------------
-
     private void salvarProducao() {
         String titulo = txtTitulo.getText().trim();
         String dataTexto = txtAnoPubli.getText().trim();
@@ -193,7 +178,7 @@ public class Tela_Produções extends javax.swing.JFrame {
         }
 
         // Validação de autoria: o autor só é aceito se estiver vinculado ao projeto
-        // (UNIAO_PARTICIPANTE). O nome gravado vem do banco, não do texto da tabela da tela.
+        // (UNIAO_PARTICIPANTE). O nome gravado vem do banco
         String sqlMembro = "SELECT pa.nome FROM UNIAO_PARTICIPANTE u "
                          + "INNER JOIN PARTICIPANTES pa ON pa.cpf = u.cpfParticipante "
                          + "WHERE u.codigoProjeto = ? AND u.cpfParticipante = ?";
@@ -245,11 +230,6 @@ public class Tela_Produções extends javax.swing.JFrame {
         CbProjeto.setSelectedIndex(0);
     }
 
-    // ------------------------------------------------------------------
-    // Listagem das produções cadastradas
-    // ------------------------------------------------------------------
-
-    /** Botão "Listar produções": abre uma janela com as produções gravadas e seus autores. */
     private void listarProducoes() {
         String sql = "SELECT pc.codigoProducao, pc.titulo, pc.dataPublicacao, pc.tipoProducao, "
                    + "       CONCAT(pr.codigoProjeto, ' - ', pr.titulo) AS projeto, pc.autoria "
@@ -257,7 +237,7 @@ public class Tela_Produções extends javax.swing.JFrame {
                    + "INNER JOIN PROJETO pr ON pr.codigoProjeto = pc.codigoProjeto "
                    + "ORDER BY pc.dataPublicacao DESC, pc.titulo";
 
-        // Tabela somente leitura; a coluna de data é do tipo Date para ordenar corretamente
+       
         javax.swing.table.DefaultTableModel modelo = new javax.swing.table.DefaultTableModel(
                 new Object[]{"Código", "Título", "Publicação", "Tipo", "Projeto", "Autores"}, 0) {
             @Override
@@ -300,7 +280,7 @@ public class Tela_Produções extends javax.swing.JFrame {
         }
 
         javax.swing.JTable tabela = new javax.swing.JTable(modelo);
-        tabela.setAutoCreateRowSorter(true); // clique no cabeçalho para ordenar
+        tabela.setAutoCreateRowSorter(true);
 
         // Exibe a data como DD/MM/AAAA
         final java.text.SimpleDateFormat fmt = new java.text.SimpleDateFormat("dd/MM/yyyy");
@@ -355,8 +335,8 @@ public class Tela_Produções extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         CbProjeto = new javax.swing.JComboBox<>();
-        btAdAutor = new javax.swing.JButton();
         btBuscarProjetos = new javax.swing.JButton();
+        btAdAutor = new javax.swing.JButton();
         jScrollPane2 = new javax.swing.JScrollPane();
         tbAutores = new javax.swing.JTable();
         jPanel5 = new javax.swing.JPanel();
@@ -555,9 +535,9 @@ public class Tela_Produções extends javax.swing.JFrame {
 
         jLabel7.setText("Selecione o projeto: *");
 
-        btAdAutor.setText("Adicionar participantes");
-
         btBuscarProjetos.setText("Buscar projetos");
+
+        btAdAutor.setText("Adicionar participantes");
 
         tbAutores.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -678,6 +658,9 @@ public class Tela_Produções extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(jLabel2)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(jSeparator1)
                                 .addGap(9, 9, 9))
                             .addGroup(layout.createSequentialGroup()
@@ -691,19 +674,20 @@ public class Tela_Produções extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btSalvarProdução)
                         .addGap(33, 33, 33))))
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
-                    .addGap(278, 278, 278)
-                    .addComponent(jLabel2)
-                    .addContainerGap(193, Short.MAX_VALUE)))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 4, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 4, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(5, 5, 5)))
                         .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -714,11 +698,6 @@ public class Tela_Produções extends javax.swing.JFrame {
                         .addGap(42, 42, 42))
                     .addComponent(jPanel30, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
-                    .addGap(23, 23, 23)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(604, Short.MAX_VALUE)))
         );
 
         pack();
@@ -863,8 +842,8 @@ public class Tela_Produções extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> CbTipo;
     private javax.swing.JButton btAdAutor;
     private javax.swing.JButton btBuscarProjetos;
-    private javax.swing.JButton btListarProducoes;
     private javax.swing.JButton btFinanciamentos28;
+    private javax.swing.JButton btListarProducoes;
     private javax.swing.JButton btParticipantes28;
     private javax.swing.JButton btProduções28;
     private javax.swing.JButton btProjetos28;
