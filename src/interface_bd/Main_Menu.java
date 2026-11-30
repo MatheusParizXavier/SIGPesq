@@ -190,10 +190,15 @@ public class Main_Menu extends javax.swing.JFrame {
         return; // Interrompe o código aqui e não abre a próxima tela
     }
 
-    // 3. Se ambos estiverem preenchidos, abre a tela de projetos e fecha o login
-    Tela_Cadastro_Projetos telaProjetos = new Tela_Cadastro_Projetos();
-    telaProjetos.setVisible(true);
-    this.dispose();
+    //Login
+    
+    if("Silvia".equals(usuario) && "admin".equals(senha)){
+        Tela_Cadastro_Projetos telaProjetos = new Tela_Cadastro_Projetos();
+        telaProjetos.setVisible(true);
+        this.dispose();
+    }else{
+        javax.swing.JOptionPane.showMessageDialog(this, "Acesso não permitido\n", "Erro", javax.swing.JOptionPane.WARNING_MESSAGE);
+    }
     }//GEN-LAST:event_btEntrarActionPerformed
 
     /**
