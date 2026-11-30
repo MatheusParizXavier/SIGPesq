@@ -554,21 +554,43 @@ public class Tela_Financiamento extends javax.swing.JFrame {
         java.sql.Connection con = ConexaoBD.conectar();
         if(con == null)return;
         
-        try{
-            String sql = "INSERT INTO FINANCIAMENTO (codigoAgencia, tipoFomento, valorTotal, inicioPeriodoVigencia, FinalPeriodoVigencia) VALUES (?,?,?,?,?)";
-            java.sql.PreparedStatement stmt = con.prepareStatement(sql);
+        try {
+            // 1. Salva o Financiamento e pede ao MySQL para devolver o ID gerado (RETURN_GENERATED_KEYS)
+            String sqlFinanciamento = "INSERT INTO FINANCIAMENTO (codigoAgencia, tipoFomento, valorTotal, inicioPeriodoVigencia, FinalPeriodoVigencia) VALUES (?,?,?,?,?)";
+            java.sql.PreparedStatement stmtFin = con.prepareStatement(sqlFinanciamento, java.sql.Statement.RETURN_GENERATED_KEYS);
             
-            stmt.setInt(1, idAgencia);
-            stmt.setString(2, tipoFomento);
-            stmt.setDouble(3, valorTotal);
-            stmt.setDate(4, sqlDataInicio);
-            stmt.setDate(5, sqlDataFim);
+            stmtFin.setInt(1, idAgencia);
+            stmtFin.setString(2, tipoFomento);
+            stmtFin.setDouble(3, valorTotal);
+            stmtFin.setDate(4, sqlDataInicio);
+            stmtFin.setDate(5, sqlDataFim);
             
-            stmt.execute();
-            javax.swing.JOptionPane.showMessageDialog(this, "Financiamento Cadastrado com sucesso", "Sucesso", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            stmtFin.executeUpdate(); // Usa executeUpdate para inserções com chaves geradas
             
-            //limpa os campos
+            // 2. Descobre qual foi o ID que o MySQL acabou de gerar para este financiamento
+            java.sql.ResultSet rs = stmtFin.getGeneratedKeys();
+            int idNovoFinanciamento = 0;
+            if (rs.next()) {
+                idNovoFinanciamento = rs.getInt(1);
+            }
+            rs.close();
+            stmtFin.close();
             
+            int idProjeto = Integer.parseInt(projeto.split(" - ")[0]); // Extrai o ID do JComboBox do Projeto
+            
+            String sqlAporte = "INSERT INTO APORTE (IDfinanciamento, codigoProjeto, valorAporte) VALUES (?,?,?)";
+            java.sql.PreparedStatement stmtAporte = con.prepareStatement(sqlAporte);
+            
+            stmtAporte.setInt(1, idNovoFinanciamento);
+            stmtAporte.setInt(2, idProjeto);
+            stmtAporte.setDouble(3, valorTotal); // Neste caso aloca o valor total ao projeto
+            
+            stmtAporte.execute();
+            stmtAporte.close();
+
+            javax.swing.JOptionPane.showMessageDialog(this, "Financiamento Cadastrado e vinculado ao projeto com sucesso!", "Sucesso", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            
+            // 4. Limpa os campos
             CbAgFinanciadora.setSelectedIndex(0);
             CbBeneficiado.setSelectedIndex(0);
             TxtFomento.setText("");
@@ -576,9 +598,9 @@ public class Tela_Financiamento extends javax.swing.JFrame {
             txtInicio.setText("");
             txtFim.setText("");
             
-            stmt.close();
             con.close();
-        }catch (java.sql.SQLException e){
+            
+        } catch (java.sql.SQLException e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Erro ao gravar: \n" + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_BtSalvarFinanciamentoActionPerformed

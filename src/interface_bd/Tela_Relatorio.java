@@ -637,10 +637,10 @@ public class Tela_Relatorio extends javax.swing.JFrame {
             Set<String> colsAg = obterColunasTabela(conn, "agencia_financiadora");
 
             String colApProj = escolherColuna(colsAporte, "codigoProjeto", "codigo_projeto", "id_projeto");
-            String colApFin = escolherColuna(colsAporte, "codigoFinanciamento", "codigo_financiamento", "id_financiamento", "id");
-            String colApValor = escolherColuna(colsAporte, "valorAlocado", "valor_alocado", "valor");
+            String colApFin = escolherColuna(colsAporte, "IDfinanciamento", "codigoFinanciamento", "codigo_financiamento", "id_financiamento", "id");
+            String colApValor = escolherColuna(colsAporte, "valorAporte", "valorAlocado", "valor_alocado", "valor");
 
-            String colFinId = escolherColuna(colsFin, "codigoFinanciamento", "codigo_financiamento", "id_financiamento", "id");
+            String colFinId = escolherColuna(colsFin, "IDfinanciamento", "codigoFinanciamento", "codigo_financiamento", "id_financiamento", "id");
             String colFinTipo = escolherColuna(colsFin, "tipoFomento", "tipo_fomento", "tipo");
             String colFinAg = escolherColuna(colsFin, "codigoAgencia", "codigo_agencia", "id_agencia", "agencia");
 

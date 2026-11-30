@@ -324,6 +324,11 @@ public class Tela_Gerenciar_Projeto extends javax.swing.JFrame {
         });
 
         btRemover.setText("Remover");
+        btRemover.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btRemoverActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -624,6 +629,59 @@ public class Tela_Gerenciar_Projeto extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Erro ao vincular, participante já pode estar nesse projeto:\n" + e.getMessage());
         }
     }//GEN-LAST:event_btVincularActionPerformed
+
+    private void btRemoverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btRemoverActionPerformed
+        // 1. Pega os dados selecionados nas listas (ComboBox)
+    String projSel = CBProjeto.getSelectedItem().toString();
+    String partSel = CBParticipante.getSelectedItem().toString();
+    
+    // 2. Validação para garantir que escolheu alguém
+    if (projSel.startsWith("Selecione") || partSel.startsWith("Selecione")) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Selecione o projeto e o participante nas listas para remover.");
+        return;
+    }
+    
+    // 3. Extrai o ID do Projeto e o CPF do Participante
+    int idProjeto = Integer.parseInt(projSel.split(" - ")[0]);
+    String cpfPart = partSel.split(" - ")[0];
+    
+    // 4. Pergunta de segurança para evitar cliques acidentais
+    int confirmacao = javax.swing.JOptionPane.showConfirmDialog(this, 
+        "Tem a certeza que deseja remover este participante da equipa do projeto?", 
+        "Confirmar Remoção", 
+        javax.swing.JOptionPane.YES_NO_OPTION);
+        
+    if (confirmacao != javax.swing.JOptionPane.YES_OPTION) {
+        return; // Cancela a operação se o utilizador disser "Não"
+    }
+
+    // 5. Liga ao banco de dados e executa o DELETE
+    java.sql.Connection con = interface_bd.ConexaoBD.conectar();
+    if (con == null) return;
+    
+    try {
+        String sql = "DELETE FROM UNIAO_PARTICIPANTE WHERE codigoProjeto = ? AND cpfParticipante = ?";
+        java.sql.PreparedStatement stmt = con.prepareStatement(sql);
+        
+        stmt.setInt(1, idProjeto);
+        stmt.setString(2, cpfPart);
+        
+        int linhasAfetadas = stmt.executeUpdate(); // Executa e vê quantas linhas foram apagadas
+        
+        if (linhasAfetadas > 0) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Participante removido da equipa com sucesso!");
+            carregarEquipe(idProjeto); // Atualiza a JTable na hora para a pessoa sumir da lista
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, "O participante selecionado não faz parte desta equipa.");
+        }
+        
+        stmt.close(); 
+        con.close();
+        
+    } catch (java.sql.SQLException e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Erro ao remover:\n" + e.getMessage());
+    }
+    }//GEN-LAST:event_btRemoverActionPerformed
 
     /**
      * @param args the command line arguments
